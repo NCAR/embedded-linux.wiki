@@ -1,4 +1,4 @@
-## ARMEL Based Data Systems at NCAR EOL
+## ARMEL Data Systems at NCAR EOL
 _armel_: [Debian Linux name for ARMv5 architecture](https://www.debian.org/ports/arm/), without hardware floating point, with EABI (improved software floating point)
 
 * Eurotech Viper: ARMv5, XScale-PXA255, 64 MB RAM, 32 MB of bootable flash, PCMCIA CF, PC104
