@@ -15,7 +15,7 @@ Linux root filesystem | 0x1FA0000 = 33161216 | 253 | /dev/mtdblock1
 FIS directory | 0x1F000 = 126976 | 1* (includes Redboot config | /dev/mtdblock2
 RedBoot config | 0x1000 = 4096 |  | /dev/mtdblock3
 
-## Saving Images to Another System
+## Saving Titan Flash Image to Another System
 These examples assume the Titan and the other system are networked.
 
 On the other Unix system, run netcat, in this example listening on TCP port 31000:
