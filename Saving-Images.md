@@ -1,4 +1,4 @@
-## Titan Flash
+## Titan Flash Layout
 
     RedBoot> fis list
     Name              FLASH addr  Mem addr    Length      Entry point
@@ -7,3 +7,33 @@
     FIS directory     0x01FE0000  0x00000000  0x0001F000  0x00000000
     RedBoot config    0x01FFF000  0x00000000  0x00001000  0x00000000
 
+
+Name | Length (bytes) | Length (sector=128 KiB) | Linux Device
+---|---|---|---
+RedBoot | 0x40000 = 262144 | 2 | /dev/mtdblock0
+Linux root filesystem | 0x1FA0000 = 33161216 | 253 | /dev/mtdblock1
+FIS directory | 0x1F000 = 126976 | 1* (includes Redboot config | /dev/mtdblock2
+RedBoot config | 0x1000 = 4096 |  | /dev/mtdblock3
+
+## Saving Images to Another System
+These examples assume the Titan and the other system are networked.
+
+On the other Unix system, run netcat, in this example listening on TCP port 31000:
+
+    nc -l 31000 > titan_deb8_root_$(date +%Y%m%d).img
+On a titan, use dd and nc to copy the image to the socket on the remote host (192.168.0.10 in this example). Device /dev/mtdblock1 points to the Linux root partition. Using the character device, /dev/mtd1, gives identical results.
+
+    dd if=/dev/mtdblock1 bs=128K count=253 | nc 192.168.0.10 31000
+
+You cannot read across flash partitions with the /dev/mtdblockN or /dev/mtdN devices. So, to save the entire flash to an image read the individual partitions in sequence.
+
+On the Unix server:
+
+    nc -l 31000 > titan_deb8_all_$(date +%Y%m%d).img 
+On the Titan:
+
+    { dd if=/dev/mtdblock0 bs=128K count=2;
+        dd if=/dev/mtdblock1 bs=128K count=253;
+        dd if=/dev/mtdblock2 bs=126976 count=1;
+        dd if=/dev/mtdblock3 bs=4096 count=1 
+    } | nc 192.168.0.10 31000
