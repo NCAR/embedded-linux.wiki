@@ -12,7 +12,7 @@ Name | Length (bytes) | Length (sector=128 KiB) | Linux Device
 ---|---|---|---
 RedBoot | 0x40000 = 262144 | 2 | /dev/mtdblock0
 Linux root filesystem | 0x1FA0000 = 33161216 | 253 | /dev/mtdblock1
-FIS directory | 0x1F000 = 126976 | 1* (includes Redboot config | /dev/mtdblock2
+FIS directory | 0x1F000 = 126976 | 1* (includes Redboot config) | /dev/mtdblock2
 RedBoot config | 0x1000 = 4096 |  | /dev/mtdblock3
 
 ## Saving Titan Flash Image to Another System
@@ -36,4 +36,40 @@ On the Titan:
         dd if=/dev/mtdblock1 bs=128K count=253;
         dd if=/dev/mtdblock2 bs=126976 count=1;
         dd if=/dev/mtdblock3 bs=4096 count=1 
+    } | nc 192.168.0.10 31000
+
+## Viper Flash Layout
+
+RedBoot is on a separate boot ROM, so there are just 3 partitions on the flash:
+
+    RedBoot> fis list
+    Name              FLASH addr  Mem addr    Length      Entry point
+    FIS directory     0x00000000  0x00000000  0x0001F000  0x00000000
+    RedBoot config    0x0001F000  0x00000000  0x00001000  0x00000000
+    filesystem       00020000  0x00000000  0x01FE0000  0x00000000
+
+Name | Length (bytes) | Length (sector=128 KiB) | Linux Device
+---|---|---|---
+FIS directory | 0x1F000 = 126976 | 1* (includes Redboot config) | /dev/mtdblock0
+RedBoot config | 0x1000 = 4096 |  | /dev/mtdblock1
+Linux root filesystem | 0x1FE0000 = 33423360 | 255 | /dev/mtdblock2
+
+## Saving Viper Flash Image to Another System
+On other system:
+
+    nc -l 31000 > viper_deb8_root_$(date +%Y%m%d).img
+
+On Viper:
+
+    dd if=/dev/mtdblock2 bs=128K count=255 | nc 192.168.0.10 31000
+
+To save the entire flash contents, on the Unix server:
+
+    nc -l 31000 > viper_deb8_all_$(date +%Y%m%d).img 
+On the Viper:
+
+    { 
+        dd if=/dev/mtdblock0 bs=126976 count=1;
+        dd if=/dev/mtdblock1 bs=4096 count=1;
+        dd if=/dev/mtdblock2 bs=128K count=255;
     } | nc 192.168.0.10 31000
