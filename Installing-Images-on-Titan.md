@@ -11,7 +11,7 @@ Booting a Titan involves these steps:
 1. Linux eventually mounts the SD card, which contains the remaining stuff needed by Linux
 1. After a successful boot, a login prompt is provided on the console port.
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Titan flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So /usr, /var and /opt directories are placed on the SD card.
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Titan flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
 
 ## Installing Images to Titan Flash
 
