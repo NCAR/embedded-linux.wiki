@@ -50,11 +50,9 @@ Check installed images:
 
 The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.
 
-In order to format and write to an SD flash card for a Titan, or a CF for a Viper, you need a system with a compatible slot or USB adaptor, and which can format and write Linux file systems to the disks, and write to the disks with the tar command. 
+In order to format and write to an SD for a Titan, or a CF (compact flash) for a Viper, you need a system with a compatible slot or USB adaptor, and which can format and write Linux file systems to the disks, and write to the disks with the tar command. 
 
-the embedded-armel git repository contains scripts to do the above, and tar images to be written to the cards.
-
-To clone the repository:
+The embedded-armel git repository contains scripts to do the above, and tar images to be written to the cards.  So, first clone the repository on the system with direct access to the SD or CF cards:
 
     git clone https://github.com/ncareol/embedded-armel
 
