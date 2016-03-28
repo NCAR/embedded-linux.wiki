@@ -1,12 +1,41 @@
 ## ARMv5/armel Data Systems at NCAR EOL
-_armel_: [Debian Linux name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with EABI (improved software floating point)
+_armel_: [Debian Linux name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
+
+The primary advantage of the EABI is improved floating point performance.
 
 * [Eurotech Viper](http://www.eurotech.com/en/products/VIPER): ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104, no longer available for purchase
 * [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, mini SD, PC104, I2C
 
 ## Manuals, Information
 
-## Installation of Images
+## Installation of Linux Images to ARMv5 Systems
+These systems use RedBoot firmware to provide a low-level boot functionality.  RedBoot can use the BOOTP protocol to fetch images over a network link, and write them to the on-board flash.  
+
+An RPM is available for RedHat systems, which contains the images and the BOOTP configuration to install the images on the ARMv5 systems.
+### Setup of RedHat Server
+
+First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
+
+On RHEL/CentOS/Scientific Linux:
+
+    sudo rpm -ihv \
+    http://www.eol.ucar.edu/software/rpms/eol-repo-epel-1-3.noarch.rpm
+
+On Fedora:
+
+    sudo rpm -ihv \
+    http://www.eol.ucar.edu/software/rpms/eol-repo-fedora-1-3.noarch.rpm
+
+Then install the RPM:
+
+On RHEL/CentOS/Scientific Linux:
+
+    sudo yum install armel-images
+
+On Fedora:
+
+    sudo dnf install armel-images
+
 ### Titan
 The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Titan, and the image is installed in the tftpboot directory. (more info to come)...
 
@@ -26,8 +55,6 @@ Once it has booted, login to the root account, password is ncareol. First, chang
     dpkg-reconfigure openssh-server
     apt-get update
     apt-get upgrade
-
-
 
 ### Customization
 
