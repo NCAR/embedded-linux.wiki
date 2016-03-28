@@ -9,11 +9,17 @@ The primary advantage of the EABI is improved floating point performance.
 ## Manuals, Information
 
 ## Installation of Linux Images to ARMv5 Systems
-These systems have a RedBoot boot loader.  RedBoot can fetch images over a network link, via the  TFTP/BOOTP protocol, and write them to the on-board flash.  
+
+After power-on, these systems run a boot loader, called RedBoot.  If a ctrl-c is not entered on the console for the first several seconds, then RedBoot will boot up Linux.
+
+In order to update the Linux images on the flash of these systems, you must interrupt the boot by entering ctrl-C within a few seconds of seeing the "+" sign on the console, so that you get the RedBoot prompt:
+
+    RedBoot>
+
+Then you can use RedBoot to fetch images over a network link, via the  TFTP/BOOTP protocol, and write them to the on-board flash.  
 
 An RPM is available for RedHat systems, which contains the images and the BOOTP configuration to install the images on the ARMv5 systems.
 ### Setup of RedHat Server
-
 First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
 
 On RHEL/CentOS/Scientific Linux:
