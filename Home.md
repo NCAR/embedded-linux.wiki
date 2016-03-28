@@ -9,7 +9,7 @@ The primary advantage of the EABI is improved floating point performance.
 ## Manuals, Information
 
 ## Installation of Linux Images to ARMv5 Systems
-These systems use RedBoot firmware to provide a low-level boot functionality.  RedBoot can use the BOOTP protocol to fetch images over a network link, and write them to the on-board flash.  
+These systems have a RedBoot boot loader.  RedBoot can fetch images over a network link, via the  TFTP/BOOTP protocol, and write them to the on-board flash.  
 
 An RPM is available for RedHat systems, which contains the images and the BOOTP configuration to install the images on the ARMv5 systems.
 ### Setup of RedHat Server
