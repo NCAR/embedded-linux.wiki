@@ -11,8 +11,9 @@ Booting a Titan involves these steps:
 1. Linux eventually mounts the micro-SD card, which contains the remaining stuff needed by Linux
 1. After a successful boot, a login prompt is provided on the console port.
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images)
-== Installing Images to Titan Flash
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).
+
+## Installing Images to Titan Flash
 
 The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Titan, and the image is installed in the tftpboot directory.
 
