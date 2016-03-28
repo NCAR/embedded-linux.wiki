@@ -65,8 +65,7 @@ After writing the FIS directory and the RedBoot config, use the "fis list" and "
     Network debug at boot time: false                                                                         
     alias/kernel: /boot/vmlinuz-3.16.0-titan2                                                                 
     alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"          
-    alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/a
-sh"                                                      
+    alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"                                                      
    
 ## Writing Linux File System
 
