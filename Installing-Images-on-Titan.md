@@ -75,4 +75,8 @@ Then write the Linux file system to the second partition on the flash:
     load -r -b %{FREEMEMLO} titan_deb8_root_20160308.img          
     # load takes about a minute
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
+
+Next, the remaining portions of Linux must be written to a micro-SD card.
+
+## 
     reset
