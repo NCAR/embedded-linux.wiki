@@ -1,5 +1,7 @@
 ## Titan Flash Layout
 
+From the RedBoot prompt, you can display the contents of the on-board flash:
+
     RedBoot> fis list
     Name              FLASH addr  Mem addr    Length      Entry point
     RedBoot           0x00000000  0x00000000  0x00040000  0x00000000
@@ -7,6 +9,7 @@
     FIS directory     0x01FE0000  0x00000000  0x0001F000  0x00000000
     RedBoot config    0x01FFF000  0x00000000  0x00001000  0x00000000
 
+Once Linux is booted, the flash is accessible with the following device names:
 
 Name | Length (bytes) | Length (sector=128 KiB) | Linux Device
 ---|---|---|---
