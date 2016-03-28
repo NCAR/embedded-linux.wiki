@@ -1,10 +1,10 @@
-## ARMv5/armel Data Systems at NCAR EOL
+# ARMv5/armel Systems at NCAR EOL
 _armel_: [Debian Linux name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
 
 The primary advantage of the EABI is improved floating point performance.
 
 * [Eurotech Viper](http://www.eurotech.com/en/products/VIPER): ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104, no longer available for purchase
-* [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, mini SD, PC104, I2C
+* [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, SD, PC104, I2C
 
 ## Manuals, Information
 
@@ -46,7 +46,19 @@ Check installed images:
 
     ls /var/lib/tftboot
 
-### Titan
+## Preparations for Writing external SD/CF Cards
+
+The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.
+
+In order to format and write to an SD flash card for a Titan, or a CF for a Viper, you need a system with a compatible slot or USB adaptor, and which can format and write Linux file systems to the disks, and write to the disks with the tar command. 
+
+the embedded-armel git repository contains scripts to do the above, and tar images to be written to the cards.
+
+To clone the repository:
+
+    git clone https://github.com/ncareol/embedded-armel
+
+## Installing Linux on a Titan
 
 See [Installing Images on Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-Titan)
 
