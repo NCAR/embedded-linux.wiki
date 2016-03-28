@@ -1,12 +1,75 @@
-## Titan
+# Titan
+
+## Bootup Sequence
+
+Booting a Titan involves these steps:
+
+1. RedBoot is read and executed from the on-board flash
+1. RedBoot reads its configuration from flash
+1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
+1. The Linux kernel is run, mounting the file system from the flash
+1. Linux eventually mounts the micro-SD card, which contains the remaining stuff needed by Linux
+1. After a successful boot, a login prompt is provided on the console port.
+
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images)
+== Installing Images to Titan Flash
+
 The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Titan, and the image is installed in the tftpboot directory.
 
-With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the titan and interrupt the boot with ctrl-C to get the RedBoot prompt:
+With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the titan and interrupt the boot with ctrl-c to get the RedBoot prompt.
+
+## Writing FIS Directory and RedBoot Config
+
+If RedBoot displays the following, it means the FIS directory and RedBoot configuration (3rd and 4th partitions) have not been initialized:
+
+    +**Warning** FLASH configuration checksum error or invalid key
+    Use 'fconfig -i' to [re]initialize database
+
+To write those partitions, do
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} titan_fis_rb_20160308.img
     # load should be very quick
     fis write -f 0x01fe0000 -l 0x20000 -b %{FREEMEMLO}
+
+Answer 'y' when prompted to over-write the flash.
+
+After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to check:
+
+    fis list                                                               
+    Name              FLASH addr  Mem addr    Length      Entry point               
+    RedBoot           0x00000000  0x00000000  0x00040000  0x00000000                
+    filesystem        0x00040000  0x00000000  0x01FA0000  0x00000000                
+    FIS directory     0x01FE0000  0x00000000  0x0001F000  0x00000000                
+    RedBoot config    0x01FFF000  0x00000000  0x00001000  0x00000000 
+
+    fconfig -l                                                                                       
+    Run script at boot: true                                                                                  
+    Boot script:                                                                                              
+    .. {ROM}clock -L 16 -N 4                                                                                  
+    .. {ROM}mount -t jffs2 -f filesystem                                                                      
+    .. {ROM}load -r -b %{FREEMEMLO} %{kernel}                                                                 
+    .. {ROM}exec -c %{cmdline}                                                                                
+                                                                                                          
+    Boot script timeout (1000ms resolution): 1                                                                
+    Use BOOTP for network configuration: false                                                                
+    Gateway IP address: 0.0.0.0                                                                               
+    Local IP address: 0.0.0.0                                                                                 
+    Local IP address mask: 0.0.0.0                                                                            
+    Default server IP address: 0.0.0.0                                                                        
+    Console baud rate: 115200                                                                                 
+    DNS server IP address: 0.0.0.0                                                                            
+    GDB connection port: 9000                                                                                 
+    Force console for special debug messages: false                                                           
+    Network debug at boot time: false                                                                         
+    alias/kernel: /boot/vmlinuz-3.16.0-titan2                                                                 
+    alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"          
+    alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/a
+sh"                                                      
+   
+## Writing Linux File System
+
+Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} titan_deb8_root_20160308.img          
