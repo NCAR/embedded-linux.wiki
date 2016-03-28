@@ -8,10 +8,10 @@ Booting a Titan involves these steps:
 1. RedBoot reads its configuration from flash
 1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
-1. Linux eventually mounts the micro-SD card, which contains the remaining stuff needed by Linux
+1. Linux eventually mounts the SD card, which contains the remaining stuff needed by Linux
 1. After a successful boot, a login prompt is provided on the console port.
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Titan flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So /usr, /var and /opt directories are placed on the SD card.
 
 ## Installing Images to Titan Flash
 
@@ -67,7 +67,7 @@ After writing the FIS directory and the RedBoot config, use the "fis list" and "
     alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"          
     alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"                                                      
    
-## Writing Linux File System
+## Writing Linux File System to On-board Flash
 
 Then write the Linux file system to the second partition on the flash:
 
@@ -76,7 +76,8 @@ Then write the Linux file system to the second partition on the flash:
     # load takes about a minute
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
-Next, the remaining portions of Linux must be written to a micro-SD card.
+Next, the remaining portions of Linux must be written to a SD card.
 
-## 
+## Writing Rest of Linux to SD Card
+
     reset
