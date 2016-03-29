@@ -120,7 +120,7 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_extroot_media.sh titan_deb8_ext_20160308.tar.xz <directory>
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160308.tar.xz <directory>
 
 
 
