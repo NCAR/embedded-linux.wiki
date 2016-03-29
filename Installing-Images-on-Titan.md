@@ -2,7 +2,7 @@
 
 ## Bootup Sequence
 
-Booting a Titan involves these steps:
+The basic steps in booting a Titan:
 
 1. The RedBoot boot loader program is read and executed from the on-board flash
 1. RedBoot reads configuration parameters from flash
