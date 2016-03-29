@@ -4,7 +4,7 @@
 
 Booting a Titan involves these steps:
 
-1. RedBoot is read and executed from the on-board flash
+1. The RedBoot boot loader program is read and executed from the on-board flash
 1. RedBoot reads configuration parameters from flash
 1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
