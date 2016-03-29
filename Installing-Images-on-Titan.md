@@ -5,7 +5,7 @@
 Booting a Titan involves these steps:
 
 1. RedBoot is read and executed from the on-board flash
-1. RedBoot reads its configuration from flash
+1. RedBoot reads configuration parameters from flash
 1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
 1. Linux eventually mounts the SD card, which contains the remaining stuff needed by Linux
@@ -32,12 +32,11 @@ To write those partitions, do
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} titan_fis_rb_20160308.img
-    # load should be very quick
     fis write -f 0x01fe0000 -l 0x20000 -b %{FREEMEMLO}
 
-Answer 'y' when prompted to over-write the flash.
+The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Answer 'y' when prompted to over-write the flash.
 
-After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to check:
+After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to display the FIS directory and the RedBoot configuration:
 
     fis list                                                               
     Name              FLASH addr  Mem addr    Length      Entry point               
@@ -75,8 +74,9 @@ Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} titan_deb8_root_20160308.img          
-    # load takes about a minute
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
+
+This load takes about a minute, the write step several minutes.
 
 Next, the remaining portions of Linux must be written to an SD card.
 
