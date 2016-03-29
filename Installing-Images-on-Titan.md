@@ -34,7 +34,9 @@ To write those partitions, do
     load -r -b %{FREEMEMLO} titan_fis_rb_20160308.img
     fis write -f 0x01fe0000 -l 0x20000 -b %{FREEMEMLO}
 
-The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Answer 'y' when prompted to over-write the flash.
+The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Those issues must be resolved before proceeding.
+
+Answer 'y' when prompted to over-write the flash.
 
 After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to display the FIS directory and the RedBoot configuration:
 
