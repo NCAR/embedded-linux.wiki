@@ -102,7 +102,7 @@ The system logs should also give information on the SD device name. Run journalc
 
 ### Formatting SD card
 
-To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the whole disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk1p1** the device name of the entire disk is **/dev/mmcblk1**.
+To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk1p1** the device name of the entire disk is **/dev/mmcblk1**.
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
@@ -115,6 +115,13 @@ where <entire-disk-device> is the device name you determined above, **/dev/sde**
 After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
 
     mount | fgrep <entire-disk-device>
+
+On RedHat linux systems it should be of the form **/run/media/user/root**.
+
+Change to the **images** directory, write the tar-ball to the directory:
+
+    ../scripts/restore_extroot_media.sh titan_deb8_ext_20160308.tar.xz <directory>
+
 
 
 
