@@ -11,6 +11,8 @@ Booting a Titan involves these steps:
 1. Linux eventually mounts the SD card, which contains the remaining stuff needed by Linux
 1. After a successful boot, a login prompt is provided on the console port.
 
+Therefore, preparing a Titan means writing the necessary configuration and images to the on-board flash and external SD card.
+
 See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Titan flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
 
 ## Installing Images to Titan Flash
@@ -76,8 +78,44 @@ Then write the Linux file system to the second partition on the flash:
     # load takes about a minute
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
-Next, the remaining portions of Linux must be written to a SD card.
+Next, the remaining portions of Linux must be written to an SD card.
 
-## Writing Rest of Linux to SD Card
+## Writing Remaining Portions of Linux to SD Card
 
-    reset
+On the system where you previously cloned the embedded-armel git repository, insert the SD card. Your system will probably auto-mount it for you. First you need to know the device name of the SD.
+
+### Device Name
+
+On Linux, enter the "mount" command to see mounted file systems and their device names. If you are accessing the SD card via a USB adapter, the device name will likely be of the form /dev/sdXN, where X is a letter 'a', 'b', 'c', etc, and N indicates the partition number on the SD, starting at 1.
+
+    mount | grep /dev/sd
+
+Note that the system disk may also have a name beginning with /dev/sd.  You don't want to reformat your system disk!  Make sure your device name corresponds to the SD card,
+
+If you're accessing the SD directly via an SD slot, on a laptop for example, the device name will likely be of the form /dev/mmcblk1pN, where N is a digit, and pN is the partition number:
+
+    mount | grep /dev/mmcblk
+
+The system logs should also give information on the SD device name. Run journalctl immediately after inserting the SD card:
+
+    journalctl -e 
+
+### Formatting SD card
+
+To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the whole disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk1p1** the device name of the entire disk is **/dev/mmcblk1**.
+
+Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
+
+    ./format_ext_disk.sh  <entire-disk-device> 1000
+
+where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk1**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the SD will be formatted as a second partition, which can be mounted as **/home**.  The script will try to un-mount all the partitions before formatting the SD.
+
+### Writing Tar Image to SD
+
+After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
+
+    mount | fgrep <entire-disk-device>
+
+
+
+
