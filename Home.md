@@ -60,14 +60,16 @@ The embedded-armel git repository contains scripts to do the above, and tar imag
 
 See [Installing Images on Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-Titan)
 
-### Installation Instructions
+## Installing Linux on a Viper
 
-Once it has booted, login to the root account, password is ncareol. First, change the root password. Then create the ssh keys, and update the Debian packages:
+Coming soon...
+
+### Final Installation Steps
+
+Once it has booted, login to the root account, password is ncareol. First, change the root password. Then create the ssh keys, and update the Debian packages.  The update and upgrade steps will take a long time, be patient.
 
     passwd
     dpkg-reconfigure openssh-server
     apt-get update
     apt-get upgrade
-
-### Customization
 
