@@ -62,7 +62,7 @@ See [Installing Images on Titan](https://github.com/ncareol/embedded-armel/wiki/
 
 ## Installing Linux on a Viper
 
-Coming soon...
+See [Installing Images on Viper](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Viper)
 
 ### Final Installation Steps
 
