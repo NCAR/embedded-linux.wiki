@@ -1,4 +1,4 @@
-# Titan
+# Eurotech Titan
 
 ## Bootup Sequence
 
