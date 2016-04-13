@@ -29,7 +29,7 @@ With a terminal emulation program (minicom, hyperterm) connected to the Titan co
 Then write the Linux file system to the third partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} viper_deb8_root_20160308.img          
+    load -r -b %{FREEMEMLO} viper_deb8_root_20160313.img          
     fis write -f 0x20000 -l 0x01FE0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
@@ -74,4 +74,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh viper_deb8_ext_20160308.tar.xz <directory>
+    ../scripts/restore_ext_media.sh viper_deb8_ext_20160313.tar.xz <directory>
