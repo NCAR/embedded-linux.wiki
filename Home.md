@@ -58,7 +58,7 @@ The embedded-armel git repository contains scripts to do the above, and tar imag
 
 ## Installing Linux on a Titan
 
-See [Installing Images on Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan)
+See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan)
 
 ## Installing Linux on a Viper
 
