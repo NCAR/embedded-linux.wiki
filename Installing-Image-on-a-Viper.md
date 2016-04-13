@@ -1,7 +1,6 @@
 # Eurotech Viper
 
-The Viper has been replaced by the Eurotech Titan.  The procedure for installing Linux on a Viper is very similar to that for the Titan. See [Intalling Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
-
+The Viper has been replaced by the Eurotech Titan.  The procedure for installing Linux on a Viper is very similar to that for the Titan. See [Intalling Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan). **Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could **brick** a system.
 ## Bootup Sequence
 
 The basic steps in booting a Viper:
@@ -19,7 +18,7 @@ See [Vitan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Viper Flash
 
-The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Titan, and the image is installed in the tftpboot directory.
+The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Viper, and the image is installed in the tftpboot directory.
 
 With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the titan and interrupt the boot with ctrl-c to get the RedBoot prompt.
                                      
@@ -33,9 +32,11 @@ Then write the Linux file system to the third partition on the flash:
 
 This load takes about a minute, the write step several minutes.
 
-Next, the remaining portions of Linux must be written to an SD card.
+Next, the remaining portions of Linux must be written to the CF.
 
 ## Writing Remaining Portions of Linux to CF Card
+
+I recommend using at least a 1 Gbyte CF.
 
 On the system where you previously cloned the embedded-armel git repository, insert the CF card. Your system will probably auto-mount it for you. First you need to know the device name of the CF.
 
