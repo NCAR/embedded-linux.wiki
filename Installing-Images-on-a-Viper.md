@@ -16,7 +16,7 @@ The basic steps in booting a Viper:
 
 Therefore, preparing a Viper means writing the necessary configuration and images to the on-board flash and external CF card.
 
-See [Vitan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Viper flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
+See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Viper flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
 
 ## Installing Images to Viper Flash
 
