@@ -29,6 +29,16 @@ On a titan, use dd and nc to copy the image to the socket on the remote host (19
 
     dd if=/dev/mtdblock1 bs=128K count=253 | nc 192.168.0.10 31000
 
+### Save Titan FIS and RedBoot Config
+On the other Unix system:
+
+    nc -l 31000 > titan_fis_rb_$(date +%Y%m%d).img
+On the titan:
+
+    { dd if=/dev/mtdblock2 bs=126976 count=1;
+        dd if=/dev/mtdblock3 bs=4096 count=1 
+    } | nc 192.168.0.10 31000
+
 ### Save All of Titan Flash
 You cannot read across flash partitions with the /dev/mtdblockN or /dev/mtdN devices. So, to save the entire flash to an image read the individual partitions in sequence.
 
@@ -69,6 +79,15 @@ On Viper:
 
     dd if=/dev/mtdblock2 bs=128K count=255 | nc 192.168.0.10 31000
 
+### Save Viper FIS and RedBoot Config
+On the other Unix system:
+
+    nc -l 31000 > viper_fis_rb_$(date +%Y%m%d).img
+On the Viper:
+
+    { dd if=/dev/mtdblock0 bs=126976 count=1;
+        dd if=/dev/mtdblock1 bs=4096 count=1 
+    } | nc 192.168.0.10 31000
 ### Save All of Viper Flash
 On the Unix server:
 
