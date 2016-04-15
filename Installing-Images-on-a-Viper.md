@@ -20,16 +20,28 @@ See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Viper Flash
 
-The following assumes tftpboot is setup on a server (192.168.0.10) that is reachable from the Viper, and the image is installed in the tftpboot directory.
+As for a Titan, first configure a tftpboot server. It should be connected to the same subnet as the Viper. The images for the Titan (viper_fis_rb_20160414.img and viper_deb8_root_20160414.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
 
-With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the titan and interrupt the boot with ctrl-c to get the RedBoot prompt.
+The following assumes the server is at IP address 192.168.0.10.
+With a terminal emulation program (minicom, hyperterm) connected to the Viper console (115200,N,8,1), boot the Viper and interrupt the boot with ctrl-c to get the RedBoot prompt.
                                      
 ## Writing Linux File System to On-board Flash
 
-Then write the Linux file system to the third partition on the flash:
+First update the FIS and RedBoot configuration on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} viper_deb8_root_20160313.img          
+    load -r -b %{FREEMEMLO} viper_fis_rb_20160414.img
+    fis write -f 0x0 -l 0x20000 -b %{FREEMEMLO}
+
+The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Those issues must be resolved before proceeding.
+
+Answer 'y' when prompted to over-write the flash.
+
+After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to display the FIS directory and the RedBoot configuration.
+
+Then write the Linux file system to the third partition on the flash:
+
+    load -r -b %{FREEMEMLO} viper_deb8_root_20160414.img
     fis write -f 0x20000 -l 0x01FE0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
