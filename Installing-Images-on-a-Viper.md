@@ -1,6 +1,6 @@
 # Eurotech Viper
 
-Eurotech replaced the Viper with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
+The Viper is no longer manufactured, and has been replace with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
 
 **Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could **brick** a system.
 ## Bootup Sequence
@@ -20,7 +20,7 @@ See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Viper Flash
 
-As for a Titan, first configure a tftpboot server. It should be connected to the same subnet as the Viper. The images for the Titan (viper_fis_rb_20160414.img and viper_deb8_root_20160414.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
+As for a Titan, first configure a tftpboot server. It should be connected to the same subnet as the Viper. The images for the Viper (viper_fis_rb_20160414.img and viper_deb8_root_20160414.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
 
 The following assumes the server is at IP address 192.168.0.10.
 With a terminal emulation program (minicom, hyperterm) connected to the Viper console (115200,N,8,1), boot the Viper and interrupt the boot with ctrl-c to get the RedBoot prompt.
