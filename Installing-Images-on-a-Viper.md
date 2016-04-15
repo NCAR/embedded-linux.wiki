@@ -72,7 +72,7 @@ To format the CF, you need the device name of the entire disk without the partit
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
-    ./format_ext_disk.sh  <entire-disk-device> 900
+    ./format_ext_disk.sh  <entire-disk-device> 850
 
 where <entire-disk-device> is the device name you determined above, **/dev/sde**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.  The script will try to un-mount all the partitions before formatting the CF.
 
