@@ -1,6 +1,6 @@
 # Eurotech Viper
 
-The Viper is no longer manufactured, and has been replace with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
+The Viper is no longer manufactured, and has been replaced with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
 
 **Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could **brick** a system.
 ## Bootup Sequence
