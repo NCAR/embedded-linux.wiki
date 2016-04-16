@@ -31,6 +31,7 @@ First update the FIS and RedBoot configuration on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} viper_fis_rb_20160414.img
+    fis unlock -f 0x0 -l 0x20000
     fis write -f 0x0 -l 0x20000 -b %{FREEMEMLO}
 
 The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Those issues must be resolved before proceeding.
@@ -42,6 +43,7 @@ After writing the FIS directory and the RedBoot config, use the "fis list" and "
 Then write the Linux file system to the third partition on the flash:
 
     load -r -b %{FREEMEMLO} viper_deb8_root_20160414.img
+    fis unlock -f 0x20000 -l 0x01FE0000
     fis write -f 0x20000 -l 0x01FE0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
@@ -86,4 +88,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh viper_deb8_ext_20160313.tar.xz <directory>
+    ../scripts/restore_ext_media.sh viper_deb8_ext_20160414.tar.xz <directory>
