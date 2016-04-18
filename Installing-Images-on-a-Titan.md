@@ -94,11 +94,15 @@ On Linux, enter the "mount" command to see mounted file systems and their device
 
     mount | grep /dev/sd
 
-Note that the system disk may also have a name beginning with /dev/sd.  You don't want to reformat your system disk!  Make sure your device name corresponds to the SD card,
-
-If you're accessing the SD directly via an SD slot, on a laptop for example, the device name will likely be of the form /dev/mmcblk1pN, where N is a digit, and pN is the partition number:
+If your system has a SD slot, such as on many laptops, the device name will likely be of the form /dev/mmcblk1pN, where N is a digit, and pN is the partition number:
 
     mount | grep /dev/mmcblk
+
+Many Linux distributions mount removable disks at a subdirectory of  **/var/run/media**, so this command can also be used to look for the disk device name:
+
+    mount | grep media
+
+Note that the system disk may also have a name beginning with /dev/sd.  You don't want to reformat your system disk!  Make sure your device name corresponds to the SD card,
 
 The system logs should also give information on the SD device name. Run journalctl immediately after inserting the SD card:
 
