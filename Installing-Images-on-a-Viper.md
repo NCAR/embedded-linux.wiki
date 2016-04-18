@@ -2,7 +2,7 @@
 
 The Viper is no longer manufactured, and has been replaced with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
 
-**Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could **brick** a system.
+**Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could _brick it_!
 ## Bootup Sequence
 
 The basic steps in booting a Viper:
@@ -16,7 +16,7 @@ The basic steps in booting a Viper:
 
 Therefore, preparing a Viper means writing the necessary configuration and images to the on-board flash and external CF card.
 
-See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Viper flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
+See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and the larger /usr, /var and /opt Linux directories are placed on the CF.
 
 ## Installing Images to Viper Flash
 
