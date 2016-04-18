@@ -88,13 +88,13 @@ Next, the remaining portions of Linux must be written to an SD card.
 
 On the system where you previously cloned the embedded-armel git repository, insert the SD card. Your system will probably auto-mount it for you. First you need to know the device name of the SD.
 
-### Device Name
+### SD Device Name
 
 On Linux, enter the "mount" command to see mounted file systems and their device names. If you are accessing the SD card via a USB adapter, the device name will likely be of the form /dev/sdXN, where X is a letter 'a', 'b', 'c', etc, and N indicates the partition number on the SD, starting at 1.
 
     mount | grep /dev/sd
 
-If your system has a SD slot, such as on many laptops, the device name will likely be of the form /dev/mmcblk1pN, where N is a digit, and pN is the partition number:
+If your system has a SD slot, as on many laptops, the device name will likely be of the form /dev/mmcblk0pN, where N is a digit, and pN is the partition number:
 
     mount | grep /dev/mmcblk
 
@@ -116,7 +116,7 @@ Change to the **scripts** directory in the embedded-armel directory you cloned f
 
     ./format_ext_disk.sh  <entire-disk-device> 1000
 
-where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk1**.
+where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk0**.
 
 The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the SD will be formatted as a second partition, which can be mounted as **/home**.  
 
@@ -128,10 +128,10 @@ The above example provides a workable layout on a 2 Gbyte SD card, allocating 1 
 
 After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
 
-    mount | fgrep <entire-disk-device>
+    mount | grep <entire-disk-device>
 
-On RedHat linux systems it should be of the form **/run/media/user/root**.
+On RedHat linux systems it should be of the form **/run/media/<user>/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160308.tar.xz <directory>
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160308.tar.xz <SD_directory>
