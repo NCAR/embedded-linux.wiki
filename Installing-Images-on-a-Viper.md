@@ -16,7 +16,7 @@ The basic steps in booting a Viper:
 
 Therefore, preparing a Viper means writing the necessary configuration and images to the on-board flash and external CF card.
 
-See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and the larger /usr, /var and /opt Linux directories are placed on the CF.
+See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The system directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the CF.
 
 ## Installing Images to Viper Flash
 
@@ -76,9 +76,13 @@ Change to the **scripts** directory in the embedded-armel directory you cloned f
 
     ./format_ext_disk.sh  <entire-disk-device> 850
 
-where <entire-disk-device> is the device name you determined above, **/dev/sde**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.  With a 1 GByte CF, using 850 Mbyte, as above, for system directories and the rest for a small /home is a workable division. You can use a USB flash drive as space for data.
+where <entire-disk-device> is the device name you determined above, **/dev/sde**.
+
+The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.
 
 The script will try to un-mount all the partitions before formatting the CF.
+
+The above example provides a workable layout on a 1 Gbyte CF, allocating 850 Mbyte for system directories and the rest for a small /home. You can use a USB flash drive if you need more space for data.
 
 ### Writing Tar Image to CF
 
