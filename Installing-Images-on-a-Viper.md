@@ -76,7 +76,9 @@ Change to the **scripts** directory in the embedded-armel directory you cloned f
 
     ./format_ext_disk.sh  <entire-disk-device> 850
 
-where <entire-disk-device> is the device name you determined above, **/dev/sde**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.  The script will try to un-mount all the partitions before formatting the CF.
+where <entire-disk-device> is the device name you determined above, **/dev/sde**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.  With a 1 GByte CF, using 850 Mbyte, as above, for system directories and the rest for a small /home is a workable division. You can use a USB flash drive as space for data.
+
+The script will try to un-mount all the partitions before formatting the CF.
 
 ### Writing Tar Image to CF
 
