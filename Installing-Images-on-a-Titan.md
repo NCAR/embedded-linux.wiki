@@ -1,4 +1,4 @@
-# Eurotech Titan
+# Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
 ## Bootup Sequence
 
@@ -13,7 +13,7 @@ The basic steps in booting a Titan:
 
 Therefore, preparing a Titan means writing the necessary configuration and images to the on-board flash and external SD card.
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The Titan flash is small, only 32 MBytes, which is not large enough for the Linux OS we are using.  So the /usr, /var and /opt Linux directories are placed on the SD card.
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images). The on-board Titan flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external SD. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and the larger /usr, /var and /opt Linux directories are placed on the SD.
 
 ## Installing Images to Titan Flash
 
