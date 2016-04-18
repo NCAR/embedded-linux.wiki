@@ -1,4 +1,4 @@
-# Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
+# [Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
 ## Bootup Sequence
 
@@ -13,7 +13,7 @@ The basic steps in booting a Titan:
 
 Therefore, preparing a Titan means writing the necessary configuration and images to the on-board flash and external SD card.
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images). The on-board Titan flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external SD. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and the larger /usr, /var and /opt Linux directories are placed on the SD.
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images). The on-board Titan flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external SD. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the SD.
 
 ## Installing Images to Titan Flash
 
@@ -112,7 +112,13 @@ Change to the **scripts** directory in the embedded-armel directory you cloned f
 
     ./format_ext_disk.sh  <entire-disk-device> 1000
 
-where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk1**.  The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the SD will be formatted as a second partition, which can be mounted as **/home**.  The script will try to un-mount all the partitions before formatting the SD.
+where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk1**.
+
+The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the SD will be formatted as a second partition, which can be mounted as **/home**.  
+
+The script will try to un-mount all the partitions before formatting the SD.
+
+The above example provides a workable layout on a 2 Gbyte SD card, allocating 1 Gbyte for system directories and the rest for /home. You can use a USB flash drive if you need more space for data.
 
 ### Writing Tar Image to SD
 
