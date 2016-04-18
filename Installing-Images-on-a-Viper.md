@@ -1,4 +1,4 @@
-# Eurotech Viper
+# [Eurotech Viper](http://www.eurotech.com/en/products/VIPER)
 
 The Viper is no longer manufactured, and has been replaced with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan).
 
