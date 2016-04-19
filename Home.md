@@ -35,7 +35,7 @@ systemd can be installed from the the Debian repositories. However, in testing, 
 
 These systems have a RedBoot boot loader, to execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP and write them to the flash.
 
-RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial stages of bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access external SD or CF card, which contain the /var, /usr, /opt and /home directories.
+RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial stages of bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access the external SD or CF cards, which hold the /var, /usr, /opt and /home directories.
 
 Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
