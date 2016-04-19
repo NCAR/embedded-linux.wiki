@@ -106,3 +106,7 @@ Once it has booted, login to the root account, password is ncareol. First, chang
     dpkg-reconfigure openssh-server
     apt-get update
     apt-get upgrade
+
+## Cross Development for ARMv5 Systems
+
+Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs from a Debian server.
