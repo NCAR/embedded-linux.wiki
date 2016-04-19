@@ -24,6 +24,7 @@ Support is not provided in the following areas:
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
 ## Manuals, Information
+ See [Eurotech](http://www.eurotech.com.
 
 ## Boot Loader on ARMv5 Systems
 
