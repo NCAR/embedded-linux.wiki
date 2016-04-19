@@ -13,6 +13,7 @@ The primary advantage of the EABI is improved floating point performance.
 
 Images of Debian 8 Linux are available from NCAR EOL for installation on Vipers and Titans. These images include the following:
 * Linux kernel, 3.16, EABI, PREEMPT
+* kernel patches to improve PC104 interrupt performance
 * busybox-static, 1.22
 * bash, 4.3
 * pxaregs, 1.14, for viewing and setting PXA registers
