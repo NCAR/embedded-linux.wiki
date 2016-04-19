@@ -35,7 +35,16 @@ Therefore installing Linux on these systems entails writing relatively small ima
 
 An RPM, **armel-images**, is available for RedHat systems, containing the images and the BOOTP configuration for installing the on-board flash images.
 
-### Setup of RedHat Server
+## Setting up a BOOTP Server
+
+The Linux images are contained in this Git repository, in the images directory. 
+
+Setting up a BOOTP server entails moving the flash images to the bootp directory, typically /var/lib/tftpboot, configuring BOOTP to run from xinetd and opening the bootp port (67) in your server's firewall.
+
+If you have a RedHat server, an RPM is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
+
+### Intalling armel-images RPM
+
 First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
 
 On RHEL/CentOS/Scientific Linux:
