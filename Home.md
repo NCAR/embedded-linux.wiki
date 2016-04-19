@@ -26,6 +26,8 @@ Support is not provided in the following areas:
 * no touchscreen support
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
+systemd can be installed from the the Debian repositories. However, in testing, it reported warnings about the fact that in this installation, /var and /usr are not available in the early stages of boot. So these images use SysV init.
+
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
 
