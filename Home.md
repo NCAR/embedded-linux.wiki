@@ -11,7 +11,7 @@ _armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/por
 
 The primary advantage of the EABI is improved floating point performance (about 5x) relative to non-EABI compilations, such as AEL (Arcom Embedded Linux).
 
-Images of Debian 8 Linux are available from NCAR EOL for installation on Vipers and Titans. These images include the following:
+Images of Debian 8 Linux are available on this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT
 * kernel patches for improved PC104 interrupt performance
 * SysV init
