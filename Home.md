@@ -15,7 +15,7 @@ Images of Debian 8 Linux are available from NCAR EOL for installation on Vipers 
 * Linux kernel, 3.16, EABI, PREEMPT
 * busybox-static, 1.22
 * bash, 4.3
-* pxaregs, 1.14, for viewing PXA registers
+* pxaregs, 1.14, for viewing and setting PXA registers
 
 Support is not provided in the following areas:
 * video support is not compiled in the kernel
