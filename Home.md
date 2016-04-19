@@ -27,13 +27,13 @@ Support is not provided in the following areas:
 
 ## Boot Loader on ARMv5 Systems
 
-These systems have a RedBoot boot loader. RedBoot can execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP, write them to the flash.
+These systems have a RedBoot boot loader. RedBoot can execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP and write them to the flash.
 
-RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access external SD or CF card, which contain the /var, /usr, /opt and /home directories.
+RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial stages of bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access external SD or CF card, which contain the /var, /usr, /opt and /home directories.
 
-Therefore installing Linux on these systems entails writing to the on-board flash, and preparing a SD or CF card.
+Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
-An RPM, armel-images, is available for RedHat systems, containing the images and the BOOTP configuration for installing the on-board flash images.
+An RPM, **armel-images**, is available for RedHat systems, containing the images and the BOOTP configuration for installing the on-board flash images.
 
 ### Setup of RedHat Server
 First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
