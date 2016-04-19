@@ -7,7 +7,7 @@
 
 Debian provides a full Linux distribution for these _armel_ systems.
 
-_armel_: [Debian Linux name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
+_armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
 
 The primary advantage of the EABI is improved floating point performance.
 
