@@ -5,11 +5,11 @@
 
 ## Debian 8 Linux on ARMv5 Systems
 
-Debian provides a full Linux distribution in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those organizations!
+Debian provides a full Linux distribution in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those communities!
 
 _armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
 
-The primary advantage of the EABI is improved floating point performance (about 5x) relative to non-EABI compilations, such as AEL (Arcom Embedded Linux).
+EABI provides improved floating point performance (about 5x) relative to non-EABI compilations, such as Arcom Embedded Linux.
 
 Images of Debian 8 Linux are available on this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT
