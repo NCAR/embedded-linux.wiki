@@ -12,13 +12,13 @@ _armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/por
 The primary advantage of the EABI is improved floating point performance (about 5x) relative to non-EABI compilations, such as AEL (Arcom Embedded Linux).
 
 Images of Debian 8 Linux are available from NCAR EOL for installation on Vipers and Titans. These images include the following:
-* Linux kernel, 3.16, EABI, PREEMPT
+* Linux kernel 3.16, EABI, PREEMPT
 * kernel patches for improved PC104 interrupt performance
 * SysV init
-* busybox-static, 1.22
-* bash, 4.3
-* pxaregs, 1.14, for viewing and setting PXA registers
+* busybox-static 1.22
+* bash 4.3
 * python 2.7, on Titan image, but omitted by mistake on Viper, though install-able with apt-get
+* pxaregs 1.14, for viewing and setting PXA registers
 
 Support is not provided in the following areas:
 * video support is not compiled in the kernel
