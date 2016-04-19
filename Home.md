@@ -27,7 +27,7 @@ Support is not provided in the following areas:
 
 ## Boot Loader on ARMv5 Systems
 
-These systems have a RedBoot boot loader. RedBoot can execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP and write them to the flash.
+These systems have a RedBoot boot loader, to execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP and write them to the flash.
 
 RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial stages of bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access external SD or CF card, which contain the /var, /usr, /opt and /home directories.
 
@@ -72,17 +72,13 @@ The embedded-armel git repository contains scripts to do the above, and tar imag
 
     git clone https://github.com/ncareol/embedded-armel
 
-## Using RedBoot to Write Images to On-board Flash
+## Setup for Using RedBoot to Write Images to On-board Flash
 
 Connect a serial cable to the console port of the Titan or Viper, and run a terminal emulation program, such as minicom on the server system, at 115200 baud, N81.
 
-After power-on, if a ctrl-c is not entered on the console within a second, RedBoot will boot up Linux.
-
-To update the Linux images on the flash of these systems, power on, then interrupt the boot with a ctrl-c on the console a second after seeing the "+" sign on the console. You should see the RedBoot prompt:
+To update the Linux images on the flash of these systems, power it on, then interrupt the boot with a ctrl-c on the console a second after seeing the "+" sign on the console. You should see the RedBoot prompt:
 
     RedBoot>
-
-With RedBoot you can fetch images over a network link, via the  TFTP/BOOTP protocol, and write them to the on-board flash.  
 
 ## Installing Linux on a Titan
 
