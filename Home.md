@@ -34,15 +34,13 @@ RedBoot cannot access the external CF of SD cards.  Therefore the portions of Li
 
 Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
-An RPM, **armel-images**, is available for RedHat systems, containing the images and the BOOTP configuration for installing the on-board flash images.
-
 ## Setting up a BOOTP Server
 
 The Linux images are contained in this Git repository, in the images directory. 
 
 Setting up a BOOTP server entails moving the flash images to the bootp directory, typically /var/lib/tftpboot, configuring BOOTP to run from xinetd and opening the bootp port (67) in your server's firewall.
 
-If you have a RedHat server, an RPM is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
+If you have a RedHat server, an RPM, **armel-images** is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
 
 ### Intalling armel-images RPM
 
