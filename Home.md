@@ -5,7 +5,7 @@
 
 ## Debian 8 Linux on ARMv5 Systems
 
-Debian provides a full Linux distribution for these _armel_ systems.
+Debian provides a full Linux distribution in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those organizations!
 
 _armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
 
