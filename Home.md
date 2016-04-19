@@ -69,9 +69,9 @@ On Fedora:
 
     sudo dnf install armel-images
 
-Check installed images on the server:
+View images on the server:
 
-    ls /var/lib/tftboot
+    ls /var/lib/tftpboot
 
 ## Preparations for Writing external SD or CF Cards
 
