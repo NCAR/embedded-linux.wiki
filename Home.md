@@ -25,11 +25,15 @@ Support is not provided in the following areas:
 
 ## Manuals, Information
 
-## Boot Loader ARMv5 Systems
+## Boot Loader on ARMv5 Systems
 
-These ARM systems have a RedBoot boot loader, which can load images over the network using BOOTP, and write them to the on-board flash.
+These systems have a RedBoot boot loader. RedBoot can execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using BOOTP, write them to the flash.
 
-An RPM is available for RedHat systems, containing the images and the BOOTP configuration to install the images on the ARMv5 systems.
+RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access external SD or CF card, which contain the /var, /usr, /opt and /home directories.
+
+Therefore installing Linux on these systems entails writing to the on-board flash, and preparing a SD or CF card.
+
+An RPM, armel-images, is available for RedHat systems, containing the images and the BOOTP configuration for installing the on-board flash images.
 
 ### Setup of RedHat Server
 First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
@@ -70,9 +74,11 @@ The embedded-armel git repository contains scripts to do the above, and tar imag
 
 ## Using RedBoot to Write Images to On-board Flash
 
+Connect a serial cable to the console port of the Titan or Viper, and run a terminal emulation program, such as minicom on the server system, at 115200 baud, N81.
+
 After power-on, if a ctrl-c is not entered on the console within a second, RedBoot will boot up Linux.
 
-To update the Linux images on the flash of these systems, power on, then interrupt the boot with a ctrl-c on the console a second of seeing the "+" sign on the console. You should see the RedBoot prompt:
+To update the Linux images on the flash of these systems, power on, then interrupt the boot with a ctrl-c on the console a second after seeing the "+" sign on the console. You should see the RedBoot prompt:
 
     RedBoot>
 
