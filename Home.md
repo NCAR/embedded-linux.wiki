@@ -18,7 +18,7 @@ Images of Debian 8 Linux are available from NCAR EOL for installation on Vipers 
 * busybox-static, 1.22
 * bash, 4.3
 * pxaregs, 1.14, for viewing and setting PXA registers
-* python 2.7, on Titan image, but not Viper, but install-able with apt-get
+* python 2.7, on Titan image, but not Viper (install-able with apt-get)
 
 Support is not provided in the following areas:
 * video support is not compiled in the kernel
