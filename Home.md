@@ -19,7 +19,7 @@ Images of Debian 8 Linux are available on this git repository for installation o
 * SysV init
 * busybox-static 1.22
 * bash 4.3
-* python 2.7, on Titan image, but omitted by mistake on Viper, though install-able with apt-get
+* python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
 
 Support for the following peripherals was not configured in the kernel, or it has not been tested:
