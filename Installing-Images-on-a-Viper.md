@@ -42,7 +42,7 @@ After writing the FIS directory and the RedBoot config, use the "fis list" and "
 
 Then write the Linux file system to the third partition on the flash:
 
-    load -r -b %{FREEMEMLO} viper_deb8_root_20160414.img
+    load -r -b %{FREEMEMLO} viper_deb8_root_20160420.img
     fis unlock -f 0x20000 -l 0x01FE0000
     fis write -f 0x20000 -l 0x01FE0000 -b %{FREEMEMLO}
 
@@ -94,4 +94,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh viper_deb8_ext_20160414.tar.xz <directory>
+    ../scripts/restore_ext_media.sh viper_deb8_ext_20160420.tar.xz <directory>
