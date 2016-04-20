@@ -22,14 +22,14 @@ Images of Debian 8 Linux are available on this git repository for installation o
 * python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
 
-Support for the following peripherals was not configured in the kernel, or it has not been tested:
+Support for the following peripherals either has not been configured in the kernel, or it has not been tested:
 * video support is not compiled in the kernel
 * no X11 libraries are installed
 * no touchscreen support
 * audio has not been tested
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
-systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
+systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
