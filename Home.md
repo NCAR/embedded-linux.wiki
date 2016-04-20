@@ -13,20 +13,23 @@ EABI provides improved floating point performance (about 5x) relative to non-EAB
 
 Images of Debian 8 Linux are available on this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT
-* kernel patches for improved PC104 interrupt performance
+* kernel patches
+* * improved PC104 interrupt performance on Viper and Titan
+* * Viper: adjusted MSC1 PXA register for USB interface
 * SysV init
 * busybox-static 1.22
 * bash 4.3
 * python 2.7, on Titan image, but omitted by mistake on Viper, though install-able with apt-get
 * pxaregs 1.14, for viewing and setting PXA registers
 
-Support is not provided in the following areas:
+Support for the following peripherals was not configured in the kernel, or it has not been tested:
 * video support is not compiled in the kernel
-* no X11 libraries 
+* no X11 libraries are installed
 * no touchscreen support
+* audio has not been tested
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
-systemd can be installed from the the Debian repositories. However, in testing, it reported warnings about the fact that in this installation, /var and /usr are not available in the early stages of boot and problems may arise that can be hard to trace. So these images use SysV init.
+systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
