@@ -39,9 +39,9 @@ systemd can be installed from the the Debian repositories. However, in testing, 
 
 ## Boot Loader on ARMv5 Systems
 
-These systems have a RedBoot boot loader, to execute code from the 32 Mbyte on-board flash RAM of these systems, as well as load images over the network using TFTP and write them to the flash.
+These systems have a RedBoot boot loader, to execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write them to the flash.
 
-RedBoot cannot access the external CF of SD cards.  Therefore the portions of Linux that are needed for the initial stages of bootup, such as the /boot, /lib and /bin directories, must written to the on-board flash. Once Linux has booted, it can access the external SD or CF cards, which hold the /var, /usr, /opt and /home directories.
+RedBoot cannot access the external CF or SD cards.  Therefore the portions of Linux that are needed for the initial stages of boot, such as the /boot, /lib and /bin directories, are written to the on-board flash. Once Linux has booted, it can access the external SD or CF cards, which hold the /var, /usr, /opt and /home directories.
 
 Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
@@ -49,11 +49,11 @@ Therefore installing Linux on these systems entails writing relatively small ima
 
 The Linux images are contained in this Git repository, in the images directory. 
 
-Setting up a TFTP server entails moving the flash images to the tftp directory, typically /var/lib/tftpboot, configuring TFTP to run from xinetd and opening the tftp port (67) in your server's firewall.
+Setting up a TFTP server entails moving the flash images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp and opening the tftp port (67) in your server's firewall.
 
-If you have a RedHat server, an RPM, **armel-images** is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
+An RPM for RedHat systems, **armel-images**, is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
 
-### Intalling armel-images RPM
+### Installing armel-images RPM
 
 First setup the NCAR EOL RPM repository, so that the armel-images package can be installed:
 
