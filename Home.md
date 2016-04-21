@@ -16,7 +16,7 @@ Images of Debian 8 Linux are available on this git repository for installation o
     * Titan: tested for version 1, but not 2 (yet)
     * Viper and Titan: improved PC104 interrupt performance 
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
-    * Titan: adjusted CS1 timing in MDC0 PXA register for DM9000 ethernet on Titan v1
+    * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: configure GPIO55 as AF0 output rather than AF2
 * SysV init
