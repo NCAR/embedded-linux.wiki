@@ -7,7 +7,7 @@
 
 Debian provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those communities!
 
-_armel_: [Debian name for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), without hardware floating point, with Embedded Application Binary Interface (EABI).
+_armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), little-endian, without hardware floating point, with Embedded Application Binary Interface (EABI).
 
 EABI provides improved floating point performance, about 5x relative to non-EABI compilations, such as Arcom Embedded Linux.
 
