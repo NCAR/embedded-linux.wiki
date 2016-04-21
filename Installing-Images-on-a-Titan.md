@@ -86,6 +86,8 @@ Next, the remaining portions of Linux must be written to an SD card.
 
 ## Writing Remaining Portions of Linux to SD Card
 
+The capacity of the SD card should be at least 512 Mbytes, which however doesn't provide much space for log files and additional packages, so using a 1Gbyte or larger card is recommended.
+
 On the system where you previously cloned the embedded-armel git repository, insert the SD card. Your system will probably auto-mount it for you. First you need to know the device name of the SD.
 
 ### SD Device Name
@@ -109,6 +111,8 @@ The system logs should also give information on the SD device name. Run journalc
     journalctl -e 
 
 ### Formatting SD card
+
+This procedure will, of course, remove all existing data on the SD card.
 
 To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk1p1** the device name of the entire disk is **/dev/mmcblk1**.
 
