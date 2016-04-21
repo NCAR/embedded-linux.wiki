@@ -21,6 +21,7 @@ Images of Debian 8 Linux are available on this git repository for installation o
     * Titan: configure GPIO55 as AF0 output rather than AF2
 * SysV init
 * busybox-static 1.22
+* apt-get
 * bash 4.3
 * python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
