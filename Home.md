@@ -46,7 +46,7 @@ RedBoot cannot access the external CF or SD cards.  Therefore the portions of Li
 
 Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
-## Setting up a TFTP Server
+## Images
 
 The installation images are contained in this Git repository, in the images directory. 
 
@@ -58,6 +58,7 @@ The images that are written to the external SD or CF cards have "ext" in their n
 * viper_deb8_ext_*.tar.xz
 * titan_deb8_ext_*.tar.xz
 
+## Setting up a TFTP Server
 Setting up a TFTP server entails uncompressing and moving the flash "root" images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp, and opening the tftp port (67) in your server's firewall.  
 
 An RPM for RedHat systems, **armel-images**, is available, which automates these steps.  
