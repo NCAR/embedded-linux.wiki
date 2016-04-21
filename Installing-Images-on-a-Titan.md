@@ -17,7 +17,7 @@ See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Titan Flash
 
-First configure a tftpboot server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160308.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
+First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160308.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
 
 The following assumes the server is at IP address 192.168.0.10.
 
@@ -36,7 +36,7 @@ To write those partitions, do
     load -r -b %{FREEMEMLO} titan_fis_rb_20160308.img
     fis write -f 0x01fe0000 -l 0x20000 -b %{FREEMEMLO}
 
-The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP/BOOTP is not configured correctly on your server. Those issues must be resolved before proceeding.
+The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP is not configured correctly on your server. Those issues must be resolved before proceeding.
 
 Answer 'y' when prompted to over-write the flash.
 
