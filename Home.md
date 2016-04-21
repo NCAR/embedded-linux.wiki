@@ -95,7 +95,9 @@ View images on the server:
 
 ## Preparations for Writing external SD or CF Cards
 
-The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.  The Viper uses a CF (compact flash). The SD or CF cards should have at least 1 Gbyte capacity.
+The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.  The Viper uses a CF (compact flash). 
+
+The SD or CF cards must be at least 512Mbyte in size, which doesn't leave much space for additional packages, so a minimum of 1Gbyte is recommended.
 
 To write to the SD or CF, you need a system with a compatible slot or USB adapter, and which can format and write Linux file systems to the flash disks, and write to the disks with the tar command. 
 
