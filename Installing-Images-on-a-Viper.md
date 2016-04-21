@@ -16,7 +16,7 @@ The basic steps in booting a Viper:
 
 Therefore, preparing a Viper means writing the necessary configuration and images to the on-board flash and external CF card.
 
-See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The system directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the CF.
+See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#viper-flash-layout).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The system directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the CF.
 
 ## Installing Images to Viper Flash
 
