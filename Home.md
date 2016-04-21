@@ -48,11 +48,21 @@ Therefore installing Linux on these systems entails writing relatively small ima
 
 ## Setting up a TFTP Server
 
-The Linux images are contained in this Git repository, in the images directory. 
+The installation images are contained in this Git repository, in the images directory. 
 
-Setting up a TFTP server entails moving the flash images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp and opening the tftp port (67) in your server's firewall.
+The images which are written to the on-board flash have "root" in their names, followed by their creation date:
+* viper_deb8_root_*.img.xz
+* titan_deb8_root_*.img.xz
 
-An RPM for RedHat systems, **armel-images**, is available, which automates these steps.  Currently, on a Debian server, you'll have to set things up manually.
+The images that are written to the external SD or CF cards have "ext" in their names:
+* viper_deb8_ext_*.tar.xz
+* titan_deb8_ext_*.tar.xz
+
+Setting up a TFTP server entails uncompressing and moving the flash "root" images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp, and opening the tftp port (67) in your server's firewall.  
+
+An RPM for RedHat systems, **armel-images**, is available, which automates these steps.  
+
+Currently, on a Debian server, you'll have to set things up manually. The images for the on-board flash must be uncompressed on the server, before they are uploaded to the Viper or Titan.
 
 ### Installing armel-images RPM
 
