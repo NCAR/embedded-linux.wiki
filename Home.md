@@ -103,11 +103,11 @@ The embedded-armel git repository contains scripts to do the above, and tar imag
 
     git clone https://github.com/ncareol/embedded-armel
 
-## Setup for Using RedBoot to Write Images to On-board Flash
+## Console Connection
 
 Connect a serial cable to the console port of the Titan or Viper, and run a terminal emulation program, such as minicom on the server system, at 115200 baud, N81.
 
-To update the Linux images on the flash of these systems, power it on, then interrupt the boot with a ctrl-c on the console within a second after seeing the "+" sign on the console. You should see the RedBoot prompt:
+Power up the Viper/Titan, then interrupt the boot with a ctrl-c within a second after seeing the "+" sign in the terminal window. You should see the RedBoot prompt:
 
     RedBoot>
 
