@@ -19,6 +19,7 @@ Images of Debian 8 Linux are available on this git repository for installation o
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: configure GPIO55 as AF0 output rather than AF2
+    * Both: Offset CONFIG_IOPORT_VIRT_BASE is added to PC104 ioport addresses in the range 0x0-0xfff
 * SysV init
 * busybox-static 1.22
 * apt-get
