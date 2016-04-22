@@ -102,7 +102,7 @@ The SD or CF cards must be at least 512 Mbyte in size, which doesn't leave much 
 
 To write to the SD or CF, you need a system with a compatible slot or USB adapter, and which can format and write Linux file systems to the flash disks, and write to the disks with the tar command. 
 
-The embedded-armel git repository contains scripts to do the above, and tar images to be written to the cards.  First clone the repository on the server system with access to the SD or CF cards:
+The embedded-armel git repository contains scripts to do the above, and tar images to be written to the cards.  First clone the repository on the server system where you'll be writing the SD or CF cards:
 
     git clone https://github.com/ncareol/embedded-armel
 
