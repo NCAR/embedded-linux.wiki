@@ -35,8 +35,6 @@ Support for the following peripherals either has not been configured in the kern
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
-
-
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
 
@@ -125,7 +123,7 @@ See [Installing Images on Viper](https://github.com/ncareol/embedded-armel/wiki/
 
 ### Final Installation Steps
 
-Once it has booted, login to the root account, password is ncareol. First, change the root password. Then create the ssh keys, and update the Debian packages.  The update and upgrade steps will take a long time, be patient.
+Once it has booted, login to the root account, password is ncareol. First, change the root password. Then create the ssh keys, and update the Debian packages.  The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
 
     passwd
     dpkg-reconfigure openssh-server
