@@ -138,7 +138,7 @@ See the docker directory for example docker files for cross development.  Curren
 
 ## Kernel Source
 
-The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-armel.  The retrieve that submodule, do a recursive clone:
+The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-armel.  To retrieve that submodule with embedded-armel, do a recursive clone:
  
     git clone --recursive https://github.com/ncareol/embedded-armel
 
