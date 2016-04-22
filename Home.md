@@ -99,7 +99,7 @@ View images on the server:
 
 The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.  The Viper uses a CF (compact flash). 
 
-The SD or CF cards must be at least 512Mbyte in size, which doesn't leave much space for additional packages, so a minimum of 1Gbyte is recommended.
+The SD or CF cards must be at least 512 Mbyte in size, which doesn't leave much space for additional packages, so a minimum of 1 Gbyte is recommended.
 
 To write to the SD or CF, you need a system with a compatible slot or USB adapter, and which can format and write Linux file systems to the flash disks, and write to the disks with the tar command. 
 
@@ -136,12 +136,12 @@ Once it has booted, login to the root account, password is ncareol. First, chang
 
 Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs from a Debian server.
 
-See the docker directory for example docker files for cross development.
+See the docker directory for example docker files for cross development.  Currently these are a bit out-of-date but should have enough information to get started.
 
 ## Kernel Source
 
-The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-armel.
+The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-armel.  The retrieve that submodule, do a recursive clone:
  
     git clone --recursive https://github.com/ncareol/embedded-armel
 
-The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel kernel source.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
+The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel submodule.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
