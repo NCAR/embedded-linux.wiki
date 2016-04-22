@@ -132,7 +132,7 @@ Once it has booted, login to the root account, password is ncareol. First, chang
 
 ## Cross Development for ARMv5 Systems
 
-Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs from a Debian server.
+Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
 
 See the docker directory for example docker files for cross development.  Currently these are a bit out-of-date but should have enough information to get started.
 
