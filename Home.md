@@ -144,4 +144,4 @@ The modified kernel source is at github: https://github.com/ncareol/linux-stable
  
     git clone --recursive https://github.com/ncareol/embedded-armel
 
-The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel kernel source.
+The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel kernel source.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
