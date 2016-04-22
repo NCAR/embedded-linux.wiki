@@ -35,6 +35,8 @@ Support for the following peripherals either has not been configured in the kern
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
+
+
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
 
@@ -135,3 +137,11 @@ Once it has booted, login to the root account, password is ncareol. First, chang
 Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs from a Debian server.
 
 See the docker directory for example docker files for cross development.
+
+## Kernel Source
+
+The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-armel.
+ 
+    git clone --recursive https://github.com/ncareol/embedded-armel
+
+The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel kernel source.
