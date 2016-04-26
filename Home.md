@@ -24,7 +24,7 @@ Images of Debian 8 Linux are available in this git repository for installation o
     * SysV init
     * busybox-static, bash
     * apt-get
-    * ssh, curl, python 2.7
+    * ssh, rsync, curl, python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
 
 Support for the following peripherals either has not been configured in the kernel, or it has not been tested:
