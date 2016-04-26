@@ -11,7 +11,7 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
-Images of Debian 8 Linux are available on this git repository for installation on Vipers and Titans. These images include the following:
+Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Titan: tested for version 1, but not 2 (yet)
     * Viper and Titan: improved PC104 interrupt performance 
@@ -20,11 +20,11 @@ Images of Debian 8 Linux are available on this git repository for installation o
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: configure GPIO55 as AF0 output rather than AF2
     * Both: Offset CONFIG_IOPORT_VIRT_BASE is added to PC104 ioport addresses in the range 0x0-0xfff
-* SysV init
-* busybox-static 1.22
-* apt-get
-* bash 4.3
-* python 2.7
+* Debian 8, many packages, including:
+    * SysV init
+    * busybox-static, bash
+    * apt-get
+    * ssh, curl, python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
 
 Support for the following peripherals either has not been configured in the kernel, or it has not been tested:
