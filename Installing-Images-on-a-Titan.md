@@ -17,11 +17,11 @@ See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Titan Flash
 
-First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160308.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
+First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160505.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
 
 The following assumes the server is at IP address 192.168.0.10.
 
-With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the titan and interrupt the boot with ctrl-c to get the RedBoot prompt.
+With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the Titan and interrupt the boot within a second with ctrl-c to get the RedBoot prompt.
 
 ## Writing FIS Directory and RedBoot Config
 
@@ -38,9 +38,9 @@ To write those partitions, do
 
 The load step should be very quick. If it takes longer than a second or two, there is something wrong with the network connection, a firewall is blocking the transfer, or TFTP is not configured correctly on your server. Those issues must be resolved before proceeding.
 
-Answer 'y' when prompted to over-write the flash.
+Answer 'y' when prompted to over-write the flash.  Reset RedBoot, and interrupt the boot again with ctrl-C to get the "RedBoot>" prompt.
 
-After writing the FIS directory and the RedBoot config, use the "fis list" and "fconfig -l" commands to display the FIS directory and the RedBoot configuration:
+Use the "fis list" and "fconfig -l" commands to display the new FIS directory and the RedBoot configuration:
 
     fis list                                                               
     Name              FLASH addr  Mem addr    Length      Entry point               
@@ -77,7 +77,7 @@ After writing the FIS directory and the RedBoot config, use the "fis list" and "
 Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} titan_deb8_root_20160308.img          
+    load -r -b %{FREEMEMLO} titan_deb8_root_20160505.img          
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
