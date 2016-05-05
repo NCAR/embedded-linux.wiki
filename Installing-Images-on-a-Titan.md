@@ -104,7 +104,7 @@ Many Linux distributions mount removable disks at a subdirectory of  **/var/run/
 
     mount | grep media
 
-Note that the system disk may also have a name beginning with /dev/sd.  You don't want to reformat your system disk!  Make sure your device name corresponds to the SD card,
+Note that the system hard disk may also have a name beginning with /dev/sd.  You don't want to reformat your system disk!  Make sure your device name corresponds to the SD card,
 
 The system logs should also give information on the SD device name. Run journalctl immediately after inserting the SD card:
 
@@ -114,13 +114,17 @@ The system logs should also give information on the SD device name. Run journalc
 
 This procedure will, of course, remove all existing data on the SD card.
 
-To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk1p1** the device name of the entire disk is **/dev/mmcblk1**.
+To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk0p1** the device name of the entire disk is **/dev/mmcblk0**.
+
+It simplifies things to save the name of the device in a shell variable. For example:
+
+    sddev=/dev/mmcblk0
+or
+    sddev=/dev/sde
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
-    ./format_ext_disk.sh  <entire-disk-device> 1000
-
-where <entire-disk-device> is the device name you determined above, **/dev/sde** or **/dev/mmcblk0**.
+    ./format_ext_disk.sh  $sddev 1000
 
 The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the SD will be formatted as a second partition, which can be mounted as **/home**.  
 
@@ -132,10 +136,10 @@ The above example provides a workable layout on a 2 Gbyte SD card, allocating 1 
 
 After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
 
-    mount | grep <entire-disk-device>
+    mount | grep $sddev
 
-On RedHat linux systems it should be of the form **/run/media/<user>/root**.
+On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160505.tar.xz <SD_directory>
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160505.tar.xz /run/media/user/root
