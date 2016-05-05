@@ -35,7 +35,7 @@ On the other Unix system:
     nc -l 31000 > titan_fis_rb_$(date +%Y%m%d).img
 On the titan:
 
-    { dd if=/dev/mtdblock2 bs=126976 count=1;
+    sync; { dd if=/dev/mtdblock2 bs=126976 count=1;
         dd if=/dev/mtdblock3 bs=4096 count=1 
     } | nc 192.168.0.10 31000
 
@@ -47,7 +47,7 @@ On the Unix server:
     nc -l 31000 > titan_deb8_all_$(date +%Y%m%d).img 
 On the Titan:
 
-    { dd if=/dev/mtdblock0 bs=128K count=2;
+    sync; { dd if=/dev/mtdblock0 bs=128K count=2;
         dd if=/dev/mtdblock1 bs=128K count=253;
         dd if=/dev/mtdblock2 bs=126976 count=1;
         dd if=/dev/mtdblock3 bs=4096 count=1 
@@ -77,7 +77,7 @@ On other system:
 
 On Viper:
 
-    dd if=/dev/mtdblock2 bs=128K count=255 | nc 192.168.0.10 31000
+    sync; dd if=/dev/mtdblock2 bs=128K count=255 | nc 192.168.0.10 31000
 
 ### Save Viper FIS and RedBoot Config
 On the other Unix system:
@@ -85,7 +85,7 @@ On the other Unix system:
     nc -l 31000 > viper_fis_rb_$(date +%Y%m%d).img
 On the Viper:
 
-    { dd if=/dev/mtdblock0 bs=126976 count=1;
+    sync; { dd if=/dev/mtdblock0 bs=126976 count=1;
         dd if=/dev/mtdblock1 bs=4096 count=1 
     } | nc 192.168.0.10 31000
 ### Save All of Viper Flash
@@ -94,7 +94,7 @@ On the Unix server:
     nc -l 31000 > viper_deb8_all_$(date +%Y%m%d).img 
 On the Viper:
 
-    { 
+    sync; { 
         dd if=/dev/mtdblock0 bs=126976 count=1;
         dd if=/dev/mtdblock1 bs=4096 count=1;
         dd if=/dev/mtdblock2 bs=128K count=255;
