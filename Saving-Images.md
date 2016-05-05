@@ -27,7 +27,7 @@ To save the image of the JFFS2 file system on the flash, do the following. On th
     nc -l 31000 > titan_deb8_root_$(date +%Y%m%d).img
 On a titan, use dd and nc to copy the image to the socket on the remote host (192.168.0.10 in this example). Device /dev/mtdblock1 points to the Linux root partition. Using the character device, /dev/mtd1, gives identical results.
 
-    dd if=/dev/mtdblock1 bs=128K count=253 | nc 192.168.0.10 31000
+    sync; dd if=/dev/mtdblock1 bs=128K count=253 | nc 192.168.0.10 31000
 
 ### Save Titan FIS and RedBoot Config
 On the other Unix system:
