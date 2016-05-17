@@ -42,12 +42,12 @@ systemd can be installed from the the Debian repositories. However, in testing, 
 
 ### 100 Ohm Pulldown Often Required
 
-My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either drives it low when the interrupt is serviced, or lets it float, and a pull down resistor (typically 1K Ohm) is present on the IRQ line to pull it down.
+My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either drives it low after the interrupt is serviced, or lets it float, in which case a pull down resistor (typically 1K Ohm) is present on the IRQ line to pull it down.
 
 However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, we must install a 100 Ohm pull down resistor on the IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
 
 ### PC104 IRQ Bug on V2 Titans
-The register at physical address 0x12800000, known as I1_REG (PC104 IRQ status) in the manual, is updated by the CPLD to indicate which PC104 IRQ is active. The mapping of bits in this register to the PC104 IRQs is documented as: 
+The I1_REG (PC104 IRQ status) register (physical address 0x12800000) is updated by the CPLD to indicate which PC104 IRQ is active. The mapping of bits in this register to the PC104 IRQs is documented as: 
 
 | bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
