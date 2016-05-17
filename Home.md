@@ -65,7 +65,7 @@ In V2 Titans, the upper 3 bits are shifted:
 
     Titan board version : V2I1, CPLD version : V1I1
 
-As a result, PC104 IRQ 12 is never detected on a Titan V2. The interrupt handler for GPIO17 is never invoked for IRQ 12.
+As a result, PC104 IRQ 12 is never detected on a Titan V2. The multiplexed interrupt handler for GPIO17 is never invoked for IRQ 12.
 
 Register 0x11800000, I2_REG, has this mapping for IRQs 9, 14 and 15, and works as advertised on V1 and V2 (though I have only tested IRQs 14 and 15, not 9): 
 
