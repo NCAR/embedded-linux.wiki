@@ -61,7 +61,7 @@ In V2 Titans, the upper 3 bits are shifted:
 
 | bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRQ | 11 | 10 | ? | 7 | 6 | 5 | 4 | 3 |
+| IRQ | 11 | 10 |  | 7 | 6 | 5 | 4 | 3 |
 
     Titan board version : V2I1, CPLD version : V1I1
 
