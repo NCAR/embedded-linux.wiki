@@ -15,7 +15,7 @@ EABI provides improved floating point performance on these systems, about 5x fas
 
 Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
-    * Titan: tested for V1 and V2 (fix for CPLD bug on V2 coming soon...)
+    * Titan: tested for V1 and V2 (fix for PC104 IRQ bug on V2 coming soon...)
     * Viper and Titan: improved PC104 interrupt performance 
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
@@ -42,7 +42,7 @@ systemd can be installed from the the Debian repositories. However, in testing, 
 
 ### 100 Ohm Pulldown Required
 
-My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state) and the peripheral card drives it high on an interrupt, and then either actively drives it low when the interrupt is serviced, or lets it float, and a pull down resistor (typically 1K Ohm) is put on the IRQ line to pull it down.
+My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either actively drives it low when the interrupt is serviced, or lets it float, and a pull down resistor (typically 1K Ohm) is put on the IRQ line to pull it down.
 
 However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, we must install a 100 Ohm pull down resistor on the IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
 
