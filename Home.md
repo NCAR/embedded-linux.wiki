@@ -11,6 +11,8 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
+## Debian 8 for Titans, Vipers
+
 Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Titan: tested for V1 and V2
@@ -35,6 +37,25 @@ Support for the following peripherals either has not been configured in the kern
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
+
+### CPLD Bug on V2 Titans
+The register at physical address 0x12800000, known as I1_REG (PC104 IRQ status) in the manual, is updated by the CPLD to indicate which PC104 IRQ is active. The mapping from the bits to the PC104 IRQs in this register is supposed to be: 
+
+| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| IRQ | 12 | 11 | 10 | 7 | 6 | 5 | 4 | 3 |
+
+Above is how things work on a V1 Titan, which report the following in their boot-up messages:
+
+    Titan board version : V1I1, CPLD version : V2I1
+
+In V2 Titans, the upper 3 bits are shifted, such that IRQ 12 is lost:
+
+| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| IRQ | 11 | 10 | ? | 7 | 6 | 5 | 4 | 3 |
+
+    Titan board version : V2I1, CPLD version : V1I1
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
