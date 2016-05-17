@@ -38,7 +38,15 @@ Support for the following peripherals either has not been configured in the kern
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
-### Bug on V2 Titans
+## PC104 Idiosyncracies
+
+### 100 Ohm Pulldown Required
+
+My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state) and the peripheral card drives it high on an interrupt, and then either actively drives it low when the interrupt is serviced, or lets it float, and a pull down resistor (typically 1K Ohm) is put on the IRQ line to pull it down.
+
+However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, we must install a 100 Ohm pull down resistor on the IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
+
+### PC104 IRQ Bug on V2 Titans
 The register at physical address 0x12800000, known as I1_REG (PC104 IRQ status) in the manual, is updated by the CPLD to indicate which PC104 IRQ is active. The mapping from the bits to the PC104 IRQs in this register is supposed to be: 
 
 | bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
@@ -49,13 +57,21 @@ Above is how things work on a V1 Titan, which report the following in their boot
 
     Titan board version : V1I1, CPLD version : V2I1
 
-In V2 Titans, the upper 3 bits are shifted, such that IRQ 12 is lost:
+In V2 Titans, the upper 3 bits are shifted: 
 
 | bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | IRQ | 11 | 10 | ? | 7 | 6 | 5 | 4 | 3 |
 
     Titan board version : V2I1, CPLD version : V1I1
+
+As a result, PC104 IRQ 12 is never detected on a Titan V2. The interrupt handler for GPIO17 is never invoked for IRQ 12.
+
+Register 0x11800000, I2_REG, has this mapping for IRQs 9, 14 and 15, and works as advertised on V1 and V2 (though I have only tested IRQs 14 and 15, not 9): 
+
+| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| IRQ |  |  |  |  |  | 15 | 14 | 9 |
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
