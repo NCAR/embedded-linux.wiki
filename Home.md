@@ -17,7 +17,7 @@ EABI provides improved floating point performance on these systems, about 5x fas
 
 Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
-    * Titan: tested for V1 and V2 (fix for V1/V2 PC104 IRQ mapping difference coming soon)
+    * Titan: tested for V1 and V2
     * Viper and Titan: improved PC104 interrupt performance 
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
@@ -25,7 +25,7 @@ Images of Debian 8 Linux are available in this git repository for installation o
     * Titan: configure GPIO55 as AF0 output rather than AF2
     * Both: CONFIG_IOPORT_VIRT_BASE=0xf1000000 is added to PC104 ioport addresses in the range 0x0-0xfff
 * Debian 8, many packages, including:
-    * SysV init
+    * SysV init, udev
     * busybox-static, bash
     * apt-get
     * ssh, rsync, curl, python 2.7
@@ -50,7 +50,7 @@ However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines hi
 
 ### PC104 IRQ Mapping on Titans
 
-There is a different bit mapping to the PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  A kernel fix is available, which will be copied to the Titan image shortly.
+There is a different bit mapping to the PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with linux-image-3.16.0-titan2_1.0-70.24_armel.deb, this issue is corrected in the kernel and the user does not need to worry about it.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
