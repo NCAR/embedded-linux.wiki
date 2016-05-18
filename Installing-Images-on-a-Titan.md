@@ -17,7 +17,7 @@ See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-I
 
 ## Installing Images to Titan Flash
 
-First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160505.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
+First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160518.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
 
 The following assumes the server is at IP address 192.168.0.10.
 
@@ -77,7 +77,7 @@ Use the "fis list" and "fconfig -l" commands to display the new FIS directory an
 Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} titan_deb8_root_20160505.img          
+    load -r -b %{FREEMEMLO} titan_deb8_root_20160518.img          
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
@@ -142,4 +142,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160505.tar.xz /run/media/user/root
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160518.tar.xz /run/media/user/root
