@@ -50,7 +50,7 @@ However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines hi
 
 ### PC104 IRQ Mapping on Titans
 
-There is a different bit mapping to PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.
+There is a different bit mapping to the PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  A kernel fix is available, which will be copied to the Titan image shortly.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
