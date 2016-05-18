@@ -17,7 +17,7 @@ EABI provides improved floating point performance on these systems, about 5x fas
 
 Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
-    * Titan: tested for V1 and V2 (fix for PC104 IRQ bug on V2 coming soon...)
+    * Titan: tested for V1 and V2 (fix for V1/V2 PC104 IRQ mapping difference coming soon)
     * Viper and Titan: improved PC104 interrupt performance 
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
@@ -48,36 +48,9 @@ My understanding of PC104 interrupts is that the CPU host should let the IRQ lin
 
 However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, we must install a 100 Ohm pull down resistor on the IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
 
-### PC104 IRQ Bug on V2 Titans
-The I1_REG PC104 IRQ status register (physical address 0x12800000) is updated by the CPLD to indicate which PC104 IRQ is active. The mapping of bits in this register to the PC104 IRQs is documented as: 
+### PC104 IRQ Mapping on Titans
 
-| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRQ | 12 | 11 | 10 | 7 | 6 | 5 | 4 | 3 |
-
-On a V1 Titan this register matches the documentation. 
-
-On V2 Titans, the upper 3 bits in I1_REG are shifted: 
-
-| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRQ | 11 | 10 |  | 7 | 6 | 5 | 4 | 3 |
-
-Due to this bug or mis-wiring, PC104 IRQ 12 cannot be detected on a Titan V2. The multiplexed interrupt handler for GPIO17 is never invoked for IRQ 12.
-
-I2_REG (0x11800000) has this mapping for IRQs 9, 14 and 15, and works as advertised on V1 and V2 (though I have only tested IRQs 14 and 15, not 9): 
-
-| bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRQ |  |  |  |  |  | 15 | 14 | 9 |
-
-A boot message indicates whether you have a V1 or V2 Titan:
- * V1: Titan board version : V1I1, CPLD version : V2I1
- * V2: Titan board version : V2I1, CPLD version : V1I1
-
-Or see /proc/cpuinfo:
- * V1: Revision        : 1121
- * V2: Revision        : 2111
+There is a different bit mapping to PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
