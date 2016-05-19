@@ -186,3 +186,58 @@ On rare occasions we have seen PC104 interrupts cease from a serial card on a Ti
 
 On Titans, a kernel timer function now runs every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called.
 
+## Single User Boot, Backup Kernel
+
+If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, then you can boot into the /bin/ash shell, and may be able to correct the situation.
+
+Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters with the **fconfig -l** command:
+    
+    fconfig -l
+    Run script at boot: true
+    Boot script: 
+    .. {ROM}clock -L 16 -N 4
+    .. {ROM}mount -t jffs2 -f filesystem
+    .. {ROM}load -r -b %{FREEMEMLO} %{kernel}
+    .. {ROM}exec -c %{cmdline}
+    ...
+    alias/kernel: /boot/vmlinuz-3.16.0-titan2
+    alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"
+    alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"
+
+Note the two aliases, **cmdline**  and **suboot**.  **cmdline** is executed in the last step in the boot script. If instead you execute the **suboot** command, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system:
+    clock -L 16 -N 4
+    mount -t jffs2 -f filesystem
+    load -r -b %{FREEMEMLO} %{kernel}
+    exec -c %{suboot}
+
+Once the shell has started you can mount the flash drive read-write:
+    mount -o rw,remount /
+Use the **busybox vi** command to edit a file, for example:
+    busybox vi /etc/fstab
+To fsck the external drive:
+    fsck /dev/mmcblk0p1
+To exit, do a sync and power down the system.
+    sync
+
+Two Linux kernels are installed on the system.  On Titans:
+
+    ls /boot
+    ...
+    vmlinuz-3.16.0-titan1
+    vmlinuz-3.16.0-titan2
+
+on Vipers:
+    vmlinuz-3.16.0-viper1
+    vmlinuz-3.16.0-viper2
+
+The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernels become unboot-able for some reason.  The intent is that the "1" kernels are static and are typically not updated.  To boot the fall-back kernel, use its name in the third line of the boot sequence:
+   
+    clock -L 16 -N 4
+    mount -t jffs2 -f filesystem
+    load -r -b %{FREEMEMLO} /boot/vmlinuz-3.16.0-titan1
+
+Then either boot into single user mode:
+    exec -c %{suboot} 
+or a normal bootup:
+    exec -c %{cmdline} 
+
