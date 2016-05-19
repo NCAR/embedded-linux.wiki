@@ -60,13 +60,22 @@ It's not a bug, it's merely a "documentation error". The errata doc is not avail
 
 ## Boot Loader on ARMv5 Systems
 
-These systems have a RedBoot boot loader, which can execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write them to the flash.
+These systems use a RedBoot boot loader, which can execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write them to the flash.
 
 RedBoot cannot access the external CF or SD cards.  Therefore the portions of Linux that are needed for the initial stages of boot, such as the /boot, /lib and /bin directories, are written to the on-board flash. Once Linux has booted, it can access the external SD or CF cards, which hold the /var, /usr, /opt and /home directories.
 
-Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
+The basic steps in booting a Titan or Viper:
+
+1. The RedBoot boot loader program is read and executed from the on-board flash
+1. RedBoot reads configuration parameters from flash
+1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
+1. The Linux kernel is run, mounting the file system from the flash
+1. Linux eventually mounts the SD or CF card, which contains the remaining stuff needed by Linux
+1. After a successful boot, a login prompt is provided on the console port.
 
 ## Images
+
+Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
 The installation images are contained in this Git repository, in the images directory. 
 
