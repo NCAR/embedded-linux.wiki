@@ -2,13 +2,6 @@
 
 See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#titan-flash-layout).  
 
-## Installing Images to Titan Flash
-
-First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160518.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
-
-The following assumes the server is at IP address 192.168.0.10.
-
-With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the Titan and interrupt the boot within a second with ctrl-c to get the RedBoot prompt.
 
 ## Writing FIS Directory and RedBoot Config
 
