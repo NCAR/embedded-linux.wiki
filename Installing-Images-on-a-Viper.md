@@ -5,18 +5,7 @@ The Viper is no longer manufactured, and has been replaced with the Titan.  The 
 **Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could _brick it_!
 ## Bootup Sequence
 
-The basic steps in booting a Viper:
-
-1. The RedBoot boot loader program is read and executed from the on-board flash
-1. RedBoot reads configuration parameters from flash
-1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
-1. The Linux kernel is run, mounting the file system from the flash
-1. Linux eventually mounts the compact-flash card (CF), which contains the remaining stuff needed by Linux
-1. After a successful boot, a login prompt is provided on the console port.
-
-Therefore, preparing a Viper means writing the necessary configuration and images to the on-board flash and external CF card.
-
-See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#viper-flash-layout).  The on-board Viper flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external CF. The system directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the CF.
+See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#viper-flash-layout).  
 
 ## Installing Images to Viper Flash
 
