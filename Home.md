@@ -175,10 +175,10 @@ However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines hi
 
 ### PC104 IRQ Mapping on Titans
 
-Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a different
-bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
+Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a
+change on V2 Titans in the bit mapping from I1_REG and I2_REG PC104 IRQ status registers to PC104 IRQ numbers. Calling it a "documentation error", rather than a bug, is a stretch, since it is a change from the mapping that had been consistent across Viper V1 and V2 and Titan V1, with no increase in functionality. The errata doc is not available on their website.
 
-It's not a bug, it's merely a "documentation error". The errata doc is not available on their website.
+Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repository, this issue is corrected in the kernel and no special user workarounds are necessary.
 
 ### PC104 Interrupt Watchdog
 
