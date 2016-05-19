@@ -10,7 +10,7 @@ If RedBoot displays the following, it means the FIS directory and RedBoot config
     +**Warning** FLASH configuration checksum error or invalid key
     Use 'fconfig -i' to [re]initialize database
 
-To write those partitions, do
+To write those partitions, use these RedBoot commands:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} titan_fis_rb_20160308.img
