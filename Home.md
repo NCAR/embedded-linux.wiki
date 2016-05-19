@@ -14,6 +14,9 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
+## Manuals, Information
+ See [Eurotech](http://www.eurotech.com).
+
 ## Debian 8, Linux Kernel 3.16 for Titans, Vipers
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
@@ -180,5 +183,4 @@ Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error 
 bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
 
 It's not a bug, it's merely a "documentation error". The errata doc is not available on their website.
-## Manuals, Information
- See [Eurotech](http://www.eurotech.com).
+
