@@ -67,8 +67,8 @@ RedBoot cannot access the external CF or SD cards.  Therefore the portions of Li
 The basic steps in booting a Titan or Viper:
 
 1. The RedBoot boot loader program is read and executed from the on-board flash
-1. RedBoot reads configuration parameters from flash
-1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
+1. RedBoot reads the boot configuration from flash
+1. If RedBoot is not interrupted with a ctrl-c within a second, it mounts the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
 1. Linux eventually mounts the SD or CF card, which contains the remaining stuff needed by Linux
 1. After a successful boot, a login prompt is provided on the console port.
