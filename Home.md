@@ -169,7 +169,7 @@ The kernel directory contains the Titan and Viper kernel configs, build scripts,
 
 ### 100 Ohm Pulldown Often Required
 
-My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either drives it low after the interrupt is serviced, or lets it float, in which case a passive pull-down resistor (typically 1K Ohm) is present on the IRQ line to pull it to the low state.
+My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (aka high-impedence tri-state). The peripheral card drives it high on an interrupt, and then either drives it low after the interrupt is serviced, or lets it float, in which case a passive pull-down resistor (typically 1K Ohm) is present on the IRQ line to pull it to the low state.
 
 However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, a 100 Ohm pull down resistor must be present on that IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
 
