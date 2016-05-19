@@ -52,7 +52,7 @@ The basic steps in booting a Titan or Viper:
 1. RedBoot reads the boot configuration from flash
 1. If RedBoot is not interrupted with a ctrl-c within a second, it mounts the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
-1. Linux eventually mounts the SD or CF card, which contains the remaining Linux distribution
+1. Linux eventually mounts the SD or CF card, which contains the remaining pieces of Linux
 1. After a successful boot, a login prompt is provided on the console port.
 
 ## Images
