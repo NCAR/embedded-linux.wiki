@@ -148,10 +148,6 @@ Power up the Viper/Titan, then interrupt the boot with a ctrl-c within a second 
 
     RedBoot>
 
-## Console Connection
-
-With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the Titan or Viper and interrupt the boot within a second with ctrl-c to get the RedBoot prompt.
-
 ## Installing Linux on a Titan
 
 See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan)
