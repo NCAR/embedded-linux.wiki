@@ -27,7 +27,7 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-ar
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: configure GPIO55 as AF0 output rather than AF2
-* Debian 8 distribution, including:
+* Debian 8, including:
     * SysV init, udev
     * busybox-static, bash
     * apt-get
