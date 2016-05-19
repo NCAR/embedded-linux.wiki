@@ -20,8 +20,6 @@ EABI provides improved floating point performance, about 5x faster than non-EABI
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
-    * Titan: tested with V1 and V2
-    * Viper: tested with V1
     * Viper and Titan: improved PC104 interrupt performance 
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
