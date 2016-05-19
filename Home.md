@@ -186,7 +186,7 @@ On rare occasions we have seen PC104 interrupts cease from a serial card on a Ti
 
 On Titans, a kernel timer function now runs every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called.
 
-## Single User Boot, Backup Kernel
+## Single User Boot
 
 If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, then you can boot into the /bin/ash shell, and may be able to correct the situation.
 
@@ -224,6 +224,8 @@ To reboot, do a sync and power cycle the system:
 
     sync
 
+## Backup Kernel
+
 Two Linux kernels are installed on the system.  On Titans:
 
     ls /boot
@@ -235,6 +237,15 @@ on Vipers:
 
     vmlinuz-3.16.0-viper1
     vmlinuz-3.16.0-viper2
+
+### Check Available Kernels from RedBoot
+
+From the RedBoot prompt, you can list files on the flash drive:
+
+    mount -t jffs2 -f filesystem
+    ls -d /boot
+
+### Boot Backup Kernel
 
 The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernels become unboot-able for some reason.  The intent is that the "1" kernels are static and are typically not updated.  To boot the fall-back kernel, use its name in the third line of the boot sequence:
    
