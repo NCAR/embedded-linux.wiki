@@ -6,16 +6,9 @@ The Viper is no longer manufactured, and has been replaced with the Titan.  The 
 
 See [Viper Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#viper-flash-layout).  
 
-## Installing Images to Viper Flash
-
-As for a Titan, first configure a TFTP server. It should be connected to the same subnet as the Viper. The images for the Viper (viper_fis_rb_20160414.img and viper_deb8_root_20160414.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
-
-The following assumes the server is at IP address 192.168.0.10.
-With a terminal emulation program (minicom, hyperterm) connected to the Viper console (115200,N,8,1), boot the Viper and interrupt the boot with ctrl-c to get the RedBoot prompt.
-                                     
 ## Writing Linux File System to On-board Flash
 
-First update the FIS and RedBoot configuration on the flash:
+First update the FIS and RedBoot configuration on the flash with these RedBoot commands:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
     load -r -b %{FREEMEMLO} viper_fis_rb_20160414.img
