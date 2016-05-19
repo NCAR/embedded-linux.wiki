@@ -1,5 +1,7 @@
 # [Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
+See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#titan-flash-layout).  
+
 ## Installing Images to Titan Flash
 
 First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160518.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
