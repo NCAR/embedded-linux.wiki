@@ -217,7 +217,7 @@ Once the shell has started you can mount the flash drive read-write:
 Use the **busybox vi** command to edit a file, for example:
 
     busybox vi /etc/fstab
-To fsck the external drive:
+Or to fsck the external drive, for example:
 
     fsck /dev/mmcblk0p1
 To reboot, do a sync and power cycle the system:
