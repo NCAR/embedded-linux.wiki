@@ -14,7 +14,7 @@ See [Eurotech](http://www.eurotech.com).
 
 _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), little-endian, without hardware floating point, with Embedded Application Binary Interface (EABI).
 
-[Debian](https://www.debian.org) provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from [emdebian.org](https://emdebian.org).  Many thanks to those communities!
+[Debian](https://www.debian.org) provides a huge set of software packages in source and binary form for these _armel_ systems. Cross development tools are available from [emdebian.org](https://emdebian.org).  Many thanks to those communities!
 
 EABI provides improved floating point performance, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
