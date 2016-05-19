@@ -107,8 +107,7 @@ View images on the server:
 
 ### Network Configuration
 
-Place the TFTP server on the same subnet as the Titan or Viper. Typically this is a private subnet, with address in the 192.168.0.0/16 or 10.0.0.0/8 ranges, with a router providing access to the wider internet.
-
+Place the TFTP server on the same subnet as the Titan or Viper. Typically this is a private subnet, with address in the 192.168.0.0/16 or 10.0.0.0/8 ranges. 
 These installation instructions assume the TFTP server is at IP address 192.168.0.10. The Titan or Viper is given a temporary address of 192.168.0.64.  Adjust these addresses for your subnet.
 
 ## Preparations for Writing external SD or CF Cards
@@ -143,7 +142,7 @@ See [Installing Images on Viper](https://github.com/ncareol/embedded-armel/wiki/
 
 Reboot the system after installing the images. 
 
-The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and nameservice then you can update the software packages from Debian servers on the internet.
+The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and nameservice then you can update or install additional software packages from Debian servers on the internet.
 
 Assuming it boots successfully, login to the root account from the console, password is ncareol. Change the root password, install the ssh keys, and update Debian. The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
 
