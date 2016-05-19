@@ -14,7 +14,7 @@ See [Eurotech](http://www.eurotech.com).
 
 _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), little-endian, without hardware floating point, with Embedded Application Binary Interface (EABI).
 
-Debian provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those communities!
+[Debian](https://www.debian.org) provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from [emdebian.org](https://emdebian.org).  Many thanks to those communities!
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
@@ -54,12 +54,12 @@ The basic steps in booting a Titan or Viper:
 1. RedBoot reads the boot configuration from flash
 1. If RedBoot is not interrupted with a ctrl-c within a second, it mounts the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
 1. The Linux kernel is run, mounting the file system from the flash
-1. Linux eventually mounts the SD or CF card, which contains the remaining stuff needed by Linux
+1. Linux eventually mounts the SD or CF card, which contains the remaining Linux distribution
 1. After a successful boot, a login prompt is provided on the console port.
 
 ## Images
 
-Therefore installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
+Installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
 
 The installation images are contained in this Git repository, in the images directory. 
 
