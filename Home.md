@@ -232,6 +232,7 @@ Two Linux kernels are installed on the system.  On Titans:
     vmlinuz-3.16.0-titan2
 
 on Vipers:
+
     vmlinuz-3.16.0-viper1
     vmlinuz-3.16.0-viper2
 
@@ -242,7 +243,9 @@ The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernel
     load -r -b %{FREEMEMLO} /boot/vmlinuz-3.16.0-titan1
 
 Then either boot into single user mode:
+
     exec -c %{suboot} 
 or a normal bootup:
+
     exec -c %{cmdline} 
 
