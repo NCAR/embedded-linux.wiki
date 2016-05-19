@@ -122,6 +122,12 @@ View images on the server:
 
     ls /var/lib/tftpboot
 
+### Network Configuration
+
+Place the TFTP server on the same subnet as the Titan or Viper. Typically this is a private subnet, with address in the 192.168.0.0/16 or 10.0.0.0/8 ranges, with a router providing access to the wider internet.
+
+These installation instructions assume the TFTP server is at IP address 192.168.0.10. The Titan or Viper is given a temporary address of 192.168.0.64.  Adjust these addresses for your subnet.
+
 ## Preparations for Writing external SD or CF Cards
 
 The SD slot on a Titan supports a Standard-Capacity (SDSC) card. High capacity (SDHC) or extended capacity (SDXC) cards are not supported.  The Viper uses a CF (compact flash). 
@@ -141,6 +147,10 @@ Connect a serial cable to the console port of the Titan or Viper, and run a term
 Power up the Viper/Titan, then interrupt the boot with a ctrl-c within a second after seeing the "+" sign in the terminal window. You should see the RedBoot prompt:
 
     RedBoot>
+
+## Console Connection
+
+With a terminal emulation program (minicom, hyperterm) connected to the Titan console (115200,N,8,1), boot the Titan or Viper and interrupt the boot within a second with ctrl-c to get the RedBoot prompt.
 
 ## Installing Linux on a Titan
 
