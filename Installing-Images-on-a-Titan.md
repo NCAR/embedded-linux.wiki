@@ -1,20 +1,5 @@
 # [Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
-## Bootup Sequence
-
-The basic steps in booting a Titan:
-
-1. The RedBoot boot loader program is read and executed from the on-board flash
-1. RedBoot reads configuration parameters from flash
-1. If RedBoot is not interrupted with a ctrl-c within a second, it reads the Linux root file system from the flash, and loads the Linux kernel, using the name found in the configuration
-1. The Linux kernel is run, mounting the file system from the flash
-1. Linux eventually mounts the SD card, which contains the remaining stuff needed by Linux
-1. After a successful boot, a login prompt is provided on the console port.
-
-Therefore, preparing a Titan means writing the necessary configuration and images to the on-board flash and external SD card.
-
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images). The on-board Titan flash is small, only 32 MBytes, and is not upgrade-able. Therefore the installation of Debian Linux is split between the flash and the external SD. The directories /lib, /etc, /bin, /sbin and /boot are placed on the flash, and /usr, /var, /opt and /home are placed on the SD.
-
 ## Installing Images to Titan Flash
 
 First configure a TFTP server. It should be connected to the same subnet as the Titan. The images for the Titan (titan_fis_rb_20160308.img and titan_deb8_root_20160518.img) are installed in the tftpboot directory (/var/lib/tftpboot on RedHat systems) of the server.
