@@ -20,7 +20,8 @@ EABI provides improved floating point performance, about 5x faster than non-EABI
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
-    * Viper and Titan: improved PC104 interrupt performance 
+    * Viper and Titan: improved PC104 interrupt performance
+    * Titan: [PC104 interrupt watchdog](https://github.com/ncareol/embedded-armel/wiki/Home/_edit#pc104-interrupt-watchdog)
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
@@ -178,4 +179,10 @@ Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error 
 bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
 
 It's not a bug, it's merely a "documentation error". The errata doc is not available on their website.
+
+### PC104 Interrupt Watchdog
+
+On rare occasions we have seen PC104 interrupts cease from a serial card on a Titan. The system is up, the IRQ line is high, but the interrupt service routine is no longer being called. Shorting the ISR line to ground for an instant (which is probably not generally advised) results in interrupts resuming without rebooting.  
+
+On Titans, a kernel timer function now runs every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called.
 
