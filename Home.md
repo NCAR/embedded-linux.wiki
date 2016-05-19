@@ -160,7 +160,7 @@ See [Installing Images on Viper](https://github.com/ncareol/embedded-armel/wiki/
 
 Reboot the system after installing the images. 
 
-The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP and access to the internet, then you can update the Debian packages. 
+The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and nameservice then you can update the software packages from Debian servers on the internet.
 
 Assuming it boots successfully, login to the root account from the console, password is ncareol. Change the root password, install the ssh keys, and update Debian. The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
 
