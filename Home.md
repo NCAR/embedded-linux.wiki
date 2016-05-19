@@ -16,7 +16,7 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 [Debian](https://www.debian.org) provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from [emdebian.org](https://emdebian.org).  Many thanks to those communities!
 
-EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
+EABI provides improved floating point performance, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
