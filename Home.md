@@ -205,18 +205,23 @@ Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters
     alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"
 
 Note the two aliases, **cmdline**  and **suboot**.  **cmdline** is executed in the last step in the boot script. If instead you execute the **suboot** command, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system:
+
     clock -L 16 -N 4
     mount -t jffs2 -f filesystem
     load -r -b %{FREEMEMLO} %{kernel}
     exec -c %{suboot}
 
 Once the shell has started you can mount the flash drive read-write:
+
     mount -o rw,remount /
 Use the **busybox vi** command to edit a file, for example:
+
     busybox vi /etc/fstab
 To fsck the external drive:
+
     fsck /dev/mmcblk0p1
-To exit, do a sync and power down the system.
+To reboot, do a sync and power cycle the system:
+
     sync
 
 Two Linux kernels are installed on the system.  On Titans:
