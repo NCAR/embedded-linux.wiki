@@ -1,9 +1,10 @@
 # ARMv5/armel Systems at NCAR EOL
 
-These are the systems we are using. Boards with additional RAM and flash are available.
-
+These are the systems we are using at NCAR:
 * [Eurotech Viper](http://www.eurotech.com/en/products/VIPER): ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104, no longer available for purchase
 * [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, SD, PC104, I2C
+
+Boards with additional RAM and flash are available.
 
 ## Debian 8 Linux on ARMv5 Systems
 
@@ -15,7 +16,7 @@ EABI provides improved floating point performance on these systems, about 5x fas
 
 ## Debian 8 for Titans, Vipers
 
-Images of Debian 8 Linux are available in this git repository for installation on Vipers and Titans. These images include the following:
+Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Titan: tested with V1 and V2
     * Viper: tested with V1
@@ -50,7 +51,8 @@ However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines hi
 
 ### PC104 IRQ Mapping on Titans
 
-There is a different bit mapping to the PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package linux-image-3.16.0-titan2_1.0-70.24_armel.deb in titan_deb8_root_20160518.img, this issue is corrected in the kernel and the user does not need to worry about it.
+Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a different
+bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package linux-image-3.16.0-titan2_1.0-70.24_armel.deb in titan_deb8_root_20160518.img on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
 
 ## Manuals, Information
  See [Eurotech](http://www.eurotech.com).
