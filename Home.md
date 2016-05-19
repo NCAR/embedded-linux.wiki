@@ -6,6 +6,9 @@ These are the systems we are using at NCAR:
 
 Boards with additional RAM and flash are available.
 
+## Manuals, Information
+See [Eurotech](http://www.eurotech.com).
+
 ## Debian 8 Linux on ARMv5 Systems
 
 Debian provides a huge set of software packages in binary form for these _armel_ systems. Cross development tools are available from emdebian.org.  Many thanks to those communities!
@@ -13,11 +16,6 @@ Debian provides a huge set of software packages in binary form for these _armel_
 _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/ports/arm/), little-endian, without hardware floating point, with Embedded Application Binary Interface (EABI).
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
-
-## Manuals, Information
- See [Eurotech](http://www.eurotech.com).
-
-## Debian 8, Linux Kernel 3.16 for Titans, Vipers
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
@@ -43,8 +41,7 @@ Support for the following peripherals has not been configured in the kernel, or 
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
-
-## Boot Loader on ARMv5 Systems
+## Boot Loader on Titan, Viper
 
 These systems use a RedBoot boot loader, which can execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write them to the flash.
 
