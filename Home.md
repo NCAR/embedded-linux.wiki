@@ -14,7 +14,7 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 EABI provides improved floating point performance on these systems, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
-## Debian 8 for Titans, Vipers
+## Debian 8, Linux Kernel 3.16 for Titans, Vipers
 
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
@@ -25,38 +25,21 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-ar
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: configure GPIO55 as AF0 output rather than AF2
-* Debian 8, many packages, including:
+* Debian 8 distribution, including:
     * SysV init, udev
     * busybox-static, bash
     * apt-get
     * ssh, rsync, curl, python 2.7
 * pxaregs 1.14, for viewing and setting PXA registers
 
-Support for the following peripherals either has not been configured in the kernel, or it has not been tested:
-* video support is not compiled in the kernel
-* no X11 libraries are installed
+Support for the following peripherals has not been configured in the kernel, or it has not been tested:
+* video support is not compiled in the kernel, and no X11 software packages are installed
 * no touchscreen support
 * audio has not been tested
 * images have not been tested on Titan-Lite or Viper-Lite boards
 
 systemd can be installed from the the Debian repositories. However, in testing, it reported warnings related to the fact that /var and /usr are not available in the early stages of boot, and problems may arise that can be hard to trace. Therefore these images use SysV init instead of systemd.
 
-## PC104 Idiosyncracies
-
-### 100 Ohm Pulldown Often Required
-
-My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either drives it low after the interrupt is serviced, or lets it float, in which case a passive pull-down resistor (typically 1K Ohm) is present on the IRQ line to pull it to the low state.
-
-However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, a 100 Ohm pull down resistor must be present on that IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
-
-### PC104 IRQ Mapping on Titans
-
-Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a different
-bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
-
-It's not a bug, it's merely a "documentation error". The errata doc is not available on their website.
-## Manuals, Information
- See [Eurotech](http://www.eurotech.com).
 
 ## Boot Loader on ARMv5 Systems
 
@@ -182,3 +165,20 @@ The modified kernel source is at github: https://github.com/ncareol/linux-stable
     git clone --recursive https://github.com/ncareol/embedded-armel
 
 The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel submodule.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
+
+## PC104 Idiosyncracies
+
+### 100 Ohm Pulldown Often Required
+
+My understanding of PC104 interrupts is that the CPU host should let the IRQ line float (AKA tri-state). The peripheral card drives it high on an interrupt, and then either drives it low after the interrupt is serviced, or lets it float, in which case a passive pull-down resistor (typically 1K Ohm) is present on the IRQ line to pull it to the low state.
+
+However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines high, and unless the peripheral card actively pulls it low, a 100 Ohm pull down resistor must be present on that IRQ.  A 1K Ohm resistor is not sufficient to pull it down.
+
+### PC104 IRQ Mapping on Titans
+
+Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a different
+bit mapping for PC104 IRQs in the I1_REG and I2_REG PC104 IRQ status registers on the V1 and V2 Titans.  Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repositiry, this issue is corrected in the kernel and no special user workarounds are necessary.
+
+It's not a bug, it's merely a "documentation error". The errata doc is not available on their website.
+## Manuals, Information
+ See [Eurotech](http://www.eurotech.com).
