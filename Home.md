@@ -214,15 +214,13 @@ Note the alias, **cmdline**, which is executed in the last step in the boot scri
 Once the shell has started you can mount the root file-system read-write:
 
     mount -o rw,remount /
-Use the **busybox vi** command to edit a file, for example:
+In this state some commands are only available as busybox sub-commands, such as **vi**.  To edit a file, for example:
 
     busybox vi /etc/fstab
 To fsck the external drive on a Titan:
 
     fsck /dev/mmcblk0p1
-If you forgot the root password, reset it:
 
-    passwd
 To reboot, do a sync and power cycle the system:
 
     sync
