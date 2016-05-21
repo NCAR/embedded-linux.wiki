@@ -43,7 +43,7 @@ systemd can be installed from the the Debian repositories. However, in testing, 
 
 ## Boot Loader on Titan, Viper
 
-These systems use a RedBoot boot loader, which can execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write them to the flash.
+These systems use a RedBoot boot loader, which can execute code from the 32 Mbyte on-board flash RAM, as well as load images over the network using TFTP and write to flash.
 
 RedBoot cannot access the external CF or SD cards.  Therefore the portions of Linux that are needed for the initial stages of boot, such as the /boot, /lib and /bin directories, are written to the on-board flash. Once Linux has booted, it can access the external SD or CF cards, which hold the /var, /usr, /opt and /home directories.
 
