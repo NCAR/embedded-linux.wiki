@@ -256,6 +256,6 @@ The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernel
 Then either boot into single user mode:
 
     exec -c %{suboot} 
-or a normal bootup:
+or for a complete boot:
 
     exec -c %{cmdline} 
