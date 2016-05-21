@@ -188,7 +188,7 @@ On Titans, a kernel timer function now runs every second as a watchdog. If any P
 
 ## Single User Boot
 
-If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, then you can boot into the /bin/ash shell, and may be able to correct the situation.
+If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, or an external flash that won't mount, you can boot into the /bin/ash shell, and may be able to correct the situation.
 
 Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters with the **fconfig -l** command:
     
@@ -204,14 +204,14 @@ Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters
     alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"
     alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"
 
-Note the two aliases, **cmdline**  and **suboot**.  **cmdline** is executed in the last step in the boot script. If instead you execute the **suboot** command, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system:
+Note the two aliases, **cmdline**  and **suboot**.  **cmdline** is executed in the last step in the boot script. If instead you execute the **suboot** command, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste these commands from the boot script:
 
     clock -L 16 -N 4
     mount -t jffs2 -f filesystem
     load -r -b %{FREEMEMLO} %{kernel}
     exec -c %{suboot}
 
-Once the shell has started you can mount the flash drive read-write:
+Once the shell has started you can mount the root file-system read-write:
 
     mount -o rw,remount /
 Use the **busybox vi** command to edit a file, for example:
