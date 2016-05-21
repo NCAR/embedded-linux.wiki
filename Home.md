@@ -188,7 +188,7 @@ On Titans, a kernel timer function now runs every second as a watchdog. If any P
 
 ## Single User Boot
 
-If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, or an external flash that won't mount, you can boot into the /bin/ash shell, and may be able to correct the situation.
+If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, an external flash that won't mount, or to reset the root password, you can boot into the /bin/ash shell, and may be able to correct the situation.
 
 Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters with the **fconfig -l** command. This example is from a Titan.  The Viper uses different **clock** parameters and the root file system is on **/dev/mtdblock2**.
     
@@ -220,6 +220,9 @@ Use the **busybox vi** command to edit a file, for example:
 To fsck the external drive on a Titan:
 
     fsck /dev/mmcblk0p1
+If you forgot the root password, reset it:
+
+    passwd
 To reboot, do a sync and power cycle the system:
 
     sync
