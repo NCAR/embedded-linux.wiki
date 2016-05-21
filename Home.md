@@ -58,7 +58,7 @@ The basic steps in booting a Titan or Viper:
 
 ## Images
 
-Installing Linux on these systems entails writing relatively small images to the on-board flash, and larger images to the SD or CF card.
+Installing Linux on these systems entails writing 32MB images to the on-board flash, and larger images to the SD or CF card.
 
 The installation images are contained in this Git repository, in the images directory. 
 
