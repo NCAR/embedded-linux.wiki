@@ -217,7 +217,7 @@ Once the shell has started you can mount the root file-system read-write:
 Use the **busybox vi** command to edit a file, for example:
 
     busybox vi /etc/fstab
-Or to fsck the external drive, for example:
+To fsck the external drive on a Titan:
 
     fsck /dev/mmcblk0p1
 To reboot, do a sync and power cycle the system:
