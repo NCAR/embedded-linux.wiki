@@ -204,7 +204,7 @@ Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters
     alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"
     alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"
 
-Note the alias, **cmdline**, which is executed in the last step in the boot script. If instead you execute the **suboot** alias, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste these commands from the boot script, substituting **suboot** for **cmdline**:
+Note the alias, **cmdline**, which is executed in the last step in the boot script. If instead you execute the **suboot** alias, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste the commands from the boot script, substituting **suboot** for **cmdline**:
 
     clock -L 16 -N 4
     mount -t jffs2 -f filesystem
