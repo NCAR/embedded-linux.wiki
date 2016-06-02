@@ -214,7 +214,7 @@ Note the alias, **cmdline**, which is executed in the last step in the boot scri
 Once the shell has started you can mount the root file-system read-write:
 
     mount -o rw,remount /
-In this state some commands are only available as busybox sub-commands, such as **vi**.  To edit a file, for example:
+In this state some commands, such as **vi**, are only available as busybox sub-commands.  To edit a file, for example:
 
     busybox vi /etc/fstab
 To fsck the external drive on a Titan:
