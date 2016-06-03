@@ -216,7 +216,7 @@ Once the shell has started you can mount the /proc file system and mount root re
     mount -t proc proc /proc
     mount -o rw,remount /
 
-In this state some commands, such as **vi**, are only available as busybox sub-commands.  To edit a file, for example:
+In this state, some commands, such as **vi**, are only available as busybox sub-commands.  To edit a file, for example:
 
     busybox vi /etc/fstab
 To fsck the external drive on a Titan:
