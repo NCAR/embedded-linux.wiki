@@ -211,9 +211,11 @@ Note the alias, **cmdline**, which is executed in the last step in the boot scri
     load -r -b %{FREEMEMLO} %{kernel}
     exec -c %{suboot}
 
-Once the shell has started you can mount the root file-system read-write:
+Once the shell has started you can mount the /proc and root file-system read-write:
 
+    mount -t proc proc /proc
     mount -o rw,remount /
+
 In this state some commands, such as **vi**, are only available as busybox sub-commands.  To edit a file, for example:
 
     busybox vi /etc/fstab
