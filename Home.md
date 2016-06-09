@@ -18,7 +18,7 @@ _armel_: [Debian term for ARMv4 and v5 architectures](https://www.debian.org/por
 
 EABI provides improved floating point performance, about 5x faster than non-EABI compilations, such as Arcom Embedded Linux.
 
-Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-linux/armel for installation on Vipers and Titans. These images include the following:
+Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-linux/tree/master/armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Viper and Titan: improved PC104 interrupt performance
     * Titan V2: fix for [PC104 IRQ mapping bug](https://github.com/ncareol/embedded-linux/wiki/Home/_edit#pc104-irq-mapping-on-titans)
