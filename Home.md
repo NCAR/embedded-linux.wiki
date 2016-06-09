@@ -21,6 +21,7 @@ EABI provides improved floating point performance, about 5x faster than non-EABI
 Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-armel for installation on Vipers and Titans. These images include the following:
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Viper and Titan: improved PC104 interrupt performance
+    * Titan V2: fix for [PC104 IRQ mapping bug](https://github.com/ncareol/embedded-linux/wiki/Home/_edit#pc104-irq-mapping-on-titans)
     * Titan: [PC104 interrupt watchdog](https://github.com/ncareol/embedded-armel/wiki#pc104-interrupt-watchdog)
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
@@ -175,8 +176,7 @@ However on Vipers and Titans, the CPU seems to be pulling the PC104 IRQ lines hi
 
 ### PC104 IRQ Mapping on Titans
 
-Eurotech errata "PN Number 150 Revision 1, TITAN PC/104 IRQ documentation error AEL v4i5" describes a
-change on V2 Titans in the bit mapping from I1_REG and I2_REG PC104 IRQ status registers to PC104 IRQ numbers. Calling it a "documentation error", rather than a bug, is a stretch, since it is a change from the mapping that had been consistent across Viper V1 and V2 and Titan V1, with no change in functionality. The errata doc is not available on their website.
+Eurotech errata "[TITAN PC/104 IRQ documentation error AEL v4i5](ftp://ftp.eurotech-ltd.co.uk/TITAN/AEL_4i5/)" describes a change on V2 Titans in the bit mapping from I1_REG and I2_REG PC104 IRQ status registers to PC104 IRQ numbers. Calling it a "documentation error", rather than a bug, is deceptive, since it is a change from the mapping that had been consistent across Viper V1 and V2 and Titan V1, with no change in functionality. 
 
 Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb** in **titan_deb8_root_20160518.img** on this repository, this issue is corrected in the kernel and no special user workarounds are necessary.
 
