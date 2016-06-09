@@ -184,7 +184,7 @@ Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb
 
 On rare occasions we have seen PC104 interrupts cease from a serial card on a Titan. The system is up, the IRQ line is high, but the interrupt service routine is no longer being called. Shorting the ISR line to ground for an instant (which is probably not generally advised) results in interrupts resuming without rebooting.  
 
-On Titans, a kernel timer function now runs every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called.
+On Titans, a kernel timer function now runs every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called. This should not cause problems for drivers and cards that can operate in a shared interrupt mode, where the driver can detect if the card actually needs service.
 
 ## Single User Boot
 
