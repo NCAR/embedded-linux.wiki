@@ -241,6 +241,8 @@ on Vipers:
     vmlinuz-3.16.0-viper1
     vmlinuz-3.16.0-viper2
 
+The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernels become unboot-able for some reason.  The intent is that the "1" kernels are static and are typically not updated.
+
 ### Check Available Kernels from RedBoot
 
 From the RedBoot prompt, you can list files on the flash drive:
@@ -250,7 +252,7 @@ From the RedBoot prompt, you can list files on the flash drive:
 
 ### Boot Backup Kernel
 
-The *titan1 and *viper1 kernels are the fall-back kernels in case the "2" kernels become unboot-able for some reason.  The intent is that the "1" kernels are static and are typically not updated.  To boot the fall-back kernel, use its name in the third line of the boot sequence:
+  To boot the fall-back kernel, use its name in the third line of the boot sequence:
    
     clock -L 16 -N 4
     mount -t jffs2 -f filesystem
