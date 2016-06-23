@@ -4,17 +4,22 @@ Raspian is a Debian distribution for ARMv6 CPUs.  The Pi 1 is an ARMv6 CPU, wher
 
 This is basically the same procedure as you'll find on [Raspbian download](https://www.raspberrypi.org/downloads/raspbian/) and [Raspian linux install](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md), just tailored a bit.
 
-Download 2016-02-26-raspian-jessie-lite.zip from https://www.raspberrypi.org/.  I think jessie-lite will be sufficient for our needs, but you can install the whole distro if you want the full GUI interface.
+## Download
+Download raspian-jessie-lite.zip from https://www.raspberrypi.org/.  Since we don't use the graphical interface, jessie-lite will be sufficient for our needs, but you can install the whole distro if you want.
+
+As of June, 23 2016 the latest image was 2016-05-27-raspbian-jessie-lite.zip.
+
+## Installing bmap-tools
+
+bmap-tools provide a quick way to download images. They are available from git:
+
+    cd my_git_place
+    git clone git://git.infradead.org/users/dedekind/bmap-tools.git
+    PATH=$PWD/bmap-tools:$PATH
 
 ## Installing Image to SD card on Linux system.
 
 This procedure should work any Linux system which can access a micro-SD card, either using a micro-SD adapter in an SD slot or through a USB adapter. It could be done on a Raspberry Pi with a USB adaptor.
-
-Unzip the download:
-
-    unzip 2016-02-26-raspian-jessie-lite.zip
-
-The following commands are all run as root.  
 
 Insert SD card, wait a second or two then determine the device name of the micro-SD:
 
@@ -36,11 +41,7 @@ Writing the image to the SD disk with bmaptool is faster than using dd. But bmap
    
     unzip 2016-05-10-raspbian-jessie-lite.zip
     
-    cd my_git_place
-    git clone git://git.infradead.org/users/dedekind/bmap-tools.git
-    cd bmap-tools
-    unzip 2016-05-10-raspbian-jessie-lite.zip
-    ./bmaptool copy --nobmap 2016-05-10-raspbian-jessie-lite.img $fdev
+    sudo $(which bmaptool) copy --nobmap 2016-05-10-raspbian-jessie-lite.img $fdev
 
 Writing this image to a 32GB SD resulted in this on bootup of a RPi2:
 
