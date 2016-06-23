@@ -40,6 +40,8 @@ Check that they all unmounted:
 Writing the image to the SD disk with bmaptool is faster than using dd. But bmaptool can't uncompress .zip files, so it must be uncompressed first:
    
     unzip 2016-05-10-raspbian-jessie-lite.zip
+
+Copy the image with bmaptool under sudo:
     
     sudo $(which bmaptool) copy --nobmap 2016-05-10-raspbian-jessie-lite.img $fdev
 
@@ -51,22 +53,23 @@ Writing this image to a 32GB SD resulted in this on bootup of a RPi2:
 
 Expand partition 2, add a 3rd partition for /home:
 
-    fdisk $fdev
+    sudo fdisk $fdev
     d
     2
     n
     p
-    137216
+    2
+    137216    (the Start sector of partition 2, /dev/mmcblk0p2)
     +2G
     p
     n
     p
     3
-    4331520
-    return
+    4331520   (one greater than the End sector of partition 2)
+    return    (rest of disk)
     w
 
-    mkfs.ext4 /dev/mmcblk0p3
+    sudo mkfs.ext4 /dev/mmcblk0p3
 
 Create file system:
 
