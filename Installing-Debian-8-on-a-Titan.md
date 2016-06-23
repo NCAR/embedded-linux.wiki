@@ -2,7 +2,6 @@
 
 See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#titan-flash-layout).  
 
-
 ## Writing FIS Directory and RedBoot Config
 
 If RedBoot displays the following, it means the FIS directory and RedBoot configuration (3rd and 4th partitions) have not been initialized:
