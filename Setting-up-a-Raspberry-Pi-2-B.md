@@ -1,0 +1,18 @@
+## Raspberry Pi 2 Specs
+ARMv7 Processor, BCM2709, 4 cores
+DRAM:  944 MiB
+## Installing Debian on Pi 2
+
+I've tried two ways of installing Debian Linux on a Pi 2:
+
+* [Debian 8 armhf distribution](https://github.com/ncareol/nidas/wiki/Installing-Debian-8-armhf-on-Pi2)
+  * Advantages: You can use packages directly from the Debian distribution. 
+  * Disadvantages: crashes in kernel builds, /proc/cpuinfo only lists one processor, one person's hack
+* [Raspian on R Pi 2](https://github.com/ncareol/embedded-linux/wiki/Installing-Debian-8-on-a-Raspberry-Pi-2-B)
+  * Built for ARMv6 (Pi 1) by [raspberrypi.org](https://www.raspberrypi.org/), based on Debian 8
+  * However, [ARMv6 vs ARMv7 on Pi 2](http://www.mikronauts.com/raspberry-pi/raspberry-pi-2-raspbian-vs-linero-armv6-vs-armv7/) indicates there isn't much of a disadvantage in running ARMv6 code on ARMv7 hardware.
+  * Advantages: works!
+
+As of this writing, I'm suggesting the Raspbian approach, but keeping the info about the Debian 8 armhf image for future reference.  I expect that there will be other Debian 8 armhf solutions for Pi 2s.
+
+Yes, the current situation is confusing. We're using a Pi 2 because it can run the ARMv7 binaries that we build on our cross-development server. However we suggest you put ARMv6 Raspbian on it until we can find a stable ARMv7/armhf image for Pi 2s.
