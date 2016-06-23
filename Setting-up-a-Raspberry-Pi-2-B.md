@@ -4,7 +4,7 @@ Raspian is a Debian distribution for ARMv6 CPUs.  The Pi 1 is an ARMv6 CPU, wher
 
 This is basically the same procedure as you'll find on [Raspbian download](https://www.raspberrypi.org/downloads/raspbian/) and [Raspian linux install](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md), just tailored a bit.
 
-## Download
+## Download Raspian Jessie
 Download raspian-jessie-lite.zip from https://www.raspberrypi.org/.  Since we don't use the graphical interface, jessie-lite will be sufficient for our needs, but you can install the whole distro if you want.
 
 As of June, 23 2016 the latest image was 2016-05-27-raspbian-jessie-lite.zip.
@@ -69,13 +69,11 @@ Expand partition 2, add a 3rd partition for /home:
     return    (rest of disk)
     w
 
-    sudo mkfs.ext4 /dev/mmcblk0p3
+Create file system on the third, home partition:
 
-Create file system:
+    sudo mkfs.ext4 ${fdev}p3
 
-    mkfs.ext4 ${fdev}p3
-
-Remove the SD card when done.
+Remove the SD card when done.  Insert in the Pi and boot.
 
 ## Pi Customization
 
