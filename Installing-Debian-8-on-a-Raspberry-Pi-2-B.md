@@ -82,52 +82,6 @@ Remove the SD card when done.  Insert in the Pi and boot.
 
 ## Pi Customization
 
-Insert SD in the Pi, boot, login as pi user, password raspberry.
-
-    df -h
-    Filesystem      Size  Used Avail Use% Mounted on
-    /dev/root       1.2G  815M  290M  74% /
-    devtmpfs        459M     0  459M   0% /dev
-    tmpfs           463M     0  463M   0% /dev/shm
-    tmpfs           463M  6.2M  457M   2% /run
-    tmpfs           5.0M  4.0K  5.0M   1% /run/lock
-    tmpfs           463M     0  463M   0% /sys/fs/cgroup
-    /dev/mmcblk0p1   60M   20M   41M  34% /boot
-
-    uname -a
-    Linux raspberrypi 4.1.18-v7+ #846 SMP Thu Feb 25 14:22:53 GMT 2016 armv7l GNU/Linux
-
-Set the EDITOR environment variable:
-
-    export EDITOR=vi
-
-Setup system clock:
-
-    sudo systemctl stop systemd-timesyncd
-    sudo systemctl disable  systemd-timesyncd
-
-    sudo apt-get install chrony
-
-    sudoedit /etc/chrony/chrony.conf
-
-Add lines for your network, eg:
-
-    server tardis.ntp.ucar.edu offline minpoll 8
-    initstepslew 30 tardis.ntp.ucar.edu
-
-    sudo systemctl enable chrony
-    sudo systemctl start chrony
-
-Old way with systemd-timesyncd:
-
-    systemctl enable systemd-timesyncd
-
-    sudoedit /etc/systemd/timesyncd.conf
-    Servers= tardis.ntp.ucar.edu 128.117.80.253 128.117.80.254
-
-    systemctl start systemd-timesyncd
-    systemctl disable hwclock-save
-
 Add and entry for /home to /etc/fstab: 
 
     sudoedit /etc/fstab
