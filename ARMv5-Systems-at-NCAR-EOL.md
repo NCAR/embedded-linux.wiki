@@ -149,7 +149,10 @@ Assuming it boots successfully, login to the root account from the console, pass
     apt-get upgrade
 
 ## EOL Debian Repository
-ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel systems, including the latest versions of the linux-image, and pxaregs packages for Titan and Viper.
+ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel systems, including the latest versions of the linux-image, and pxaregs packages for Titan and Viper.  To access this repository, create a file called, for example, **/etc/apt/sources.list.d/eol.list**, containing:
+
+    deb ftp://ftp.eol.ucar.edu/pub/archive/software/debian/ jessie main
+    deb-src ftp://ftp.eol.ucar.edu/pub/archive/software/debian/ jessie main
 
 
 ## Cross Development for ARMv5 Systems
