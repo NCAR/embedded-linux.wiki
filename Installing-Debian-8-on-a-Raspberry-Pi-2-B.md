@@ -51,7 +51,7 @@ Writing this image to a 32GB SD resulted in this on bootup of a RPi2:
     /dev/root        29G  849M   27G   4% /
     /dev/mmcblk0p1   63M   21M   43M  33% /boot
 
-Expand partition 2, add a 3rd partition for /home:
+Expand partition 2, add a 4 GB 3rd partition for /home:
 
     sudo fdisk $fdev
     d
@@ -60,12 +60,12 @@ Expand partition 2, add a 3rd partition for /home:
     p
     2
     137216    (the Start sector of partition 2, /dev/mmcblk0p2)
-    +2G
+    +4G
     p
     n
     p
     3
-    4331520   (one greater than the End sector of partition 2)
+    8525824   (one greater than the End sector of partition 2)
     return    (rest of disk)
     w
 
