@@ -53,7 +53,7 @@ Writing this image to a 32 GB SD resulted in this on bootup of a RPi2:
     /dev/root        29G  849M   27G   4% /
     /dev/mmcblk0p1   63M   21M   43M  33% /boot
 
-Expand partition 2, add a 4 GB 3rd partition for /home:
+Expand partition 2 to 4 GB, add a 3rd partition for /home:
 
     sudo fdisk $fdev
     d
