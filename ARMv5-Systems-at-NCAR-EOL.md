@@ -148,14 +148,16 @@ Assuming it boots successfully, login to the root account from the console, pass
     apt-get update
     apt-get upgrade
 
-## Cross Development for ARMv5 Systems
+## EOL Debian Repository
+ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel systems, including the latest versions of the linux-image, and pxaregs packages for Titan and Viper.
 
+
+## Cross Development for ARMv5 Systems
 Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
 
 See the docker directory for example docker files for cross development.  Currently these are a bit out-of-date but should have enough information to get started.
 
 ## Kernel Source
-
 The modified kernel source is at github: https://github.com/ncareol/linux-stable-linux. That repository is a submodule of https://github.com/ncareol/embedded-linux.  To retrieve that submodule with embedded-linux, do a recursive clone:
  
     git clone --recursive https://github.com/ncareol/embedded-linux
