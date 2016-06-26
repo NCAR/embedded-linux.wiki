@@ -37,15 +37,17 @@ Check that they all unmounted:
 
     mount | grep media
 
-Writing the image to the SD disk with bmaptool is faster than using dd. But bmaptool can't uncompress .zip files, so it must be uncompressed first:
+Writing the image to the SD disk with bmaptool is faster than using dd. But bmaptool can't uncompress .zip files, so it must be uncompressed first. Save the name of the image, then uncompress:
+
+    image=2016-05-27-raspbian-jessie-lite
    
-    unzip 2016-05-10-raspbian-jessie-lite.zip
+    unzip $image.zip
 
 Copy the image with bmaptool under sudo:
     
-    sudo $(which bmaptool) copy --nobmap 2016-05-10-raspbian-jessie-lite.img $fdev
+    sudo $(which bmaptool) copy --nobmap $image.img $fdev
 
-Writing this image to a 32GB SD resulted in this on bootup of a RPi2:
+Writing this image to a 32 GB SD resulted in this on bootup of a RPi2:
 
     Filesystem      Size  Used Avail Use% Mounted on
     /dev/root        29G  849M   27G   4% /
