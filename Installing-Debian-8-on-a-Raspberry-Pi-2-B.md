@@ -71,7 +71,10 @@ Expand partition 2, add a 4 GB 3rd partition for /home:
     return    (rest of disk)
     w
 
-Create file system on the third, home partition:
+Resize the file system on the second partition:
+    sudo resize2fs ${fdev}p2
+
+Create a file system on the third, home partition:
 
     sudo mkfs.ext4 ${fdev}p3
 
