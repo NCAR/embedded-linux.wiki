@@ -28,7 +28,7 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-li
     * busybox-static, bash
     * apt-get
     * ssh, rsync, curl, python 2.7
-* pxaregs 1.14, for viewing and setting PXA registers
+* pxaregs, for viewing and setting PXA registers
 
 Support for the following peripherals has not been configured in the kernel, or it has not been tested:
 * video support is not compiled in the kernel, and no X11 software packages are installed
