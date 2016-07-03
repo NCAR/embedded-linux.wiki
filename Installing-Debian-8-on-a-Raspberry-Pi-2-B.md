@@ -7,7 +7,7 @@ This is basically the same procedure as you'll find on [Raspbian download](https
 ## Download Raspian Jessie
 Download raspian-jessie-lite.zip from https://www.raspberrypi.org/.  Since we don't use the graphical interface, jessie-lite will be sufficient for our needs, but you can install the whole distro if you want.
 
-As of June, 23 2016 the latest image was 2016-05-27-raspbian-jessie-lite.zip.
+As of June 23, 2016 the latest image was 2016-05-27-raspbian-jessie-lite.zip.
 
 ## Installing bmap-tools
 
