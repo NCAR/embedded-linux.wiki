@@ -47,15 +47,10 @@ Copy the image with bmaptool under sudo:
     
     sudo $(which bmaptool) copy --nobmap $image.img $fdev
 
-Writing this image to a 32 GB SD resulted in this on bootup of a RPi2:
-
-    Filesystem      Size  Used Avail Use% Mounted on
-    /dev/root        29G  849M   27G   4% /
-    /dev/mmcblk0p1   63M   21M   43M  33% /boot
-
 Expand partition 2 to 4 GB, add a 3rd partition for /home:
 
     sudo fdisk $fdev
+    p
     d
     2
     n
