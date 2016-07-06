@@ -209,7 +209,11 @@ Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters
 
 Note the alias, **cmdline**, which is executed in the last step in the boot script. If instead you execute the **suboot** alias, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste the commands from the boot script, substituting **suboot** for **cmdline**:
 
+On Titan:
     clock -L 16 -N 4
+On Viper:
+    clock -l 27 -m 4 -n 10        
+Then:
     mount -t jffs2 -f filesystem
     load -r -b %{FREEMEMLO} %{kernel}
     exec -c %{suboot}
