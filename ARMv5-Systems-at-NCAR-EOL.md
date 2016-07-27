@@ -30,7 +30,7 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-li
     * ssh, rsync, curl, python 2.7
 * pxaregs, for viewing and setting PXA registers
 
-New kernels with support for accessing the external hardware clock (RTC) on the Titan and Viper are also available, but have not been copied into these images. The linux-image packages with these kernels are available in the [EOL Debian repository](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL/#eol-debian-repository).
+New kernels, with fixes for accessing the external hardware clock (RTC) on the Titan and Viper are also available, but have not been copied into these images. The linux-image packages with these kernels are available in the [EOL Debian repository](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL/#eol-debian-repository).
  
 Support for the following peripherals has not been configured in the kernel, or it has not been tested:
 * video support is not compiled in the kernel, and no X11 software packages are installed
