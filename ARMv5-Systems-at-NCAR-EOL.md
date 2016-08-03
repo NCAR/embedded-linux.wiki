@@ -189,9 +189,9 @@ On rare occasions we have seen PC104 interrupts cease from a serial card on a Ti
 
 To work around this problem, a kernel timer function now runs on Titans every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called. This should not cause problems for drivers and cards that can operate in a shared interrupt mode, where the driver can detect if the card actually needs service.
 
-## Single User Boot
+## System Recovery
 
-If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, an external flash that won't mount, or to reset the root password, you can boot into the /bin/ash shell, and may be able to correct the situation.
+If the system won't boot completely, perhaps due to a corrupted configuration file, such as /etc/fstab, an external flash that won't mount, or to reset the root password, you can boot into the /bin/ash shell or to the single-user run-level, and may be able to correct the situation.
 
 Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters with the **fconfig -l** command. This example is from a Titan.  The Viper uses different **clock** parameters and the root file system is on **/dev/mtdblock2**.
     
@@ -207,7 +207,28 @@ Interrupt RedBoot with a ctrl-C, and display the boot script and boot parameters
     alias/cmdline: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial"
     alias/suboot: "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial init=/bin/ash"
 
-Note the alias, **cmdline**, which is executed in the last step in the boot script. If instead you execute the **suboot** alias, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste the commands from the boot script, substituting **suboot** for **cmdline**:
+### Single User Boot
+
+To boot to run-level 1, single user, enter the "clock", "mount" and "load" RedBoot commands as above, and then specify the full "exec" command, adding the word "single" to the boot parameters that are specified in the **cmdline** alias, which is executed in the last step in the boot script. 
+
+On Titan:
+
+    clock -L 16 -N 4
+On Viper:
+
+    clock -l 27 -m 4 -n 10        
+Then:
+
+    mount -t jffs2 -f filesystem
+    load -r -b %{FREEMEMLO} %{kernel}
+On Titan:
+
+    exec -c "root=/dev/mtdblock1 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial single"
+On Viper:
+
+    exec -c "root=/dev/mtdblock2 rootfstype=jffs2 ro console=ttyS0,115200 earlyprintk=serial single"
+### Boot to /bin/ash
+To fix more severe problems, you can boot to the /bin/ash shell. To do that, you execute the **suboot** alias, which has the additional **init=/bin/ash** parameter, the system will boot into that shell, which you can use to repair the system. Cut and paste the commands from the boot script, substituting **suboot** for **cmdline**:
 
 On Titan:
     clock -L 16 -N 4
