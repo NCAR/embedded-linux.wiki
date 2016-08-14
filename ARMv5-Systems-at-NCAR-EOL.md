@@ -23,14 +23,13 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-li
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
     * Titan: setup [GPIO55 as AF0 output rather than AF2](ftp://ftp.eurotech-ltd.co.uk/TITAN/AEL_4i5/PN149-TITAN%20PC104%20fix%20for%20AEL%20v4i5.pdf)
+    * Titan,Viper: working I2C real-time clocks 
 * Debian 8, including:
     * SysV init, udev
     * busybox-static, bash
     * apt-get
     * ssh, rsync, curl, python 2.7
 * pxaregs, for viewing and setting PXA registers
-
-New kernels, with fixes for accessing the external hardware clock (RTC) on the Titan and Viper are also available, but have not been copied into these images. The linux-image packages with these kernels are available in the [EOL Debian repository](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL/#eol-debian-repository).
  
 Support for the following peripherals has not been configured in the kernel, or it has not been tested:
 * video support is not compiled in the kernel, and no X11 software packages are installed
@@ -143,10 +142,9 @@ Reboot the system after installing the images.
 
 The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and nameservice then you can update or install additional software packages from Debian servers on the internet.
 
-Assuming it boots successfully, login to the root account from the console, password is ncareol. Change the root password, install the ssh keys, and update Debian. The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
+Assuming it boots successfully, login to the root account from the console, password is ncareol. Change the root password and update Debian. The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
 
     passwd
-    dpkg-reconfigure openssh-server
     apt-get update
     apt-get upgrade
 
