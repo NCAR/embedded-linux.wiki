@@ -56,7 +56,7 @@ Use the "fis list" and "fconfig -l" commands to display the new FIS directory an
 Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} titan_deb8_root_20160518.img          
+    load -r -b %{FREEMEMLO} titan_deb8_root_20160814.img          
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
@@ -121,4 +121,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160518.tar.xz /run/media/user/root
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160814.tar.xz /run/media/user/root
