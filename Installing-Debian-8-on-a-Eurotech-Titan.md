@@ -1,6 +1,6 @@
 # [Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
-Also see [ARMv5 Systems at NCAR EOL](See ARMv5 Systems at EOL)
+Also see [ARMv5 Systems at NCAR EOL](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL)
 
 ## Writing FIS Directory and RedBoot Config
 
