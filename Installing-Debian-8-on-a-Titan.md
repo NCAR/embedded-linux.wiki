@@ -1,6 +1,6 @@
 # [Eurotech Titan](http://www.eurotech.com/en/products/TITAN)
 
-See [Titan Flash Layout](https://github.com/ncareol/embedded-armel/wiki/Saving-Images#titan-flash-layout).  
+See [ARMv5 Systems at NCAR EOL](See ARMv5 Systems at EOL)
 
 ## Writing FIS Directory and RedBoot Config
 
