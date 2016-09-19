@@ -87,19 +87,35 @@ Note that the system hard disk may also have a name beginning with /dev/sd.  You
 
 The system logs should also give information on the SD device name. Run journalctl immediately after inserting the SD card:
 
-    journalctl -e 
+    journalctl -e
 
-### Formatting SD card
-
-This procedure will, of course, remove all existing data on the SD card.
-
-To format the SD, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk0p1** the device name of the entire disk is **/dev/mmcblk0**.
+The entire SD will be overwritten. To do this, you need the device name of the entire disk without the partition number.  If the SD is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.  If the SD is mounted as **/dev/mmcblk0p1** the device name of the entire disk is **/dev/mmcblk0**.
 
 It simplifies things to save the name of the device in a shell variable. For example:
 
     sddev=/dev/mmcblk0
 or
     sddev=/dev/sde
+
+### Writing 2GB Images to SD with bmaptool
+
+At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
+
+* [titan_deb8_ext_20160814_2GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
+* [titan_deb8_ext_20160814_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
+
+    image=titan_deb8_ext_20160814_2GB
+    sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
+
+Once this is finished, you can insert the SD in the Titan, and boot it.
+
+### Manual Format and un-tar
+
+If the above image does not fit on your SD card, you can manually format the card and use tar to write the contents.
+
+#### Formatting SD card
+
+This procedure will, of course, remove all existing data on the SD card.
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
@@ -111,7 +127,7 @@ The script will try to un-mount all the partitions before formatting the SD.
 
 The above example provides a workable layout on a 2 Gbyte SD card, allocating 1 Gbyte for system directories and the rest for /home. You can use a USB flash drive if you need more space for data.
 
-### Writing Tar Image to SD
+#### Writing Tar Image to SD
 
 After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
 
