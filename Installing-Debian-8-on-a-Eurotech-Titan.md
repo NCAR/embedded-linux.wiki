@@ -95,6 +95,7 @@ It simplifies things to save the name of the device in a shell variable. For exa
 
     sddev=/dev/mmcblk0
 or
+
     sddev=/dev/sde
 
 ### Writing 2GB Images to SD with bmaptool
