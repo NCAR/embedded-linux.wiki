@@ -101,8 +101,10 @@ or
 
 At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
 
-* [titan_deb8_ext_20160814_2GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
+* [titan_deb8_ext_20160814_2GB.bmap (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
 * [titan_deb8_ext_20160814_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
+
+Download the bmap and image and write them:
 
     image=titan_deb8_ext_20160814_2GB
     sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
