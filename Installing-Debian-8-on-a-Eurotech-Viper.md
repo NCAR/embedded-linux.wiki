@@ -49,12 +49,18 @@ The system logs should also give information on the CF device name. Run journalc
 
     journalctl -e 
 
+The entire CF will be overwritten. To do this, you need the device name of the entire disk without the partition number.  If the CF is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**. 
+
+It simplifies things to save the name of the device in a shell variable. For example:
+
+    sddev=/dev/sde
+
 ### Writing 1 GB Images to CF with bmaptool
 
 At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 1 GB CF cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
 
-* [viper_deb8_ext_20160814_2GB.bmap (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
-* [viper_deb8_ext_20160814_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
+* [viper_deb8_ext_20160814_1GB.bmap (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
+* [viper_deb8_ext_20160814_1GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
 
 Download the bmap and image and write them:
 
@@ -63,9 +69,11 @@ Download the bmap and image and write them:
 
 Once this is finished, you can insert the CF in the Viper, and boot it.
 
-### Formatting the CF
+### Manual Format and un-tar
 
-To format the CF, you need the device name of the entire disk without the partition number.  If the CF is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.
+If the above image does not fit on your CF card, you can manually format the card and use tar to write the contents.
+
+#### Formatting the CF
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
