@@ -58,15 +58,18 @@ The basic steps in booting a Titan or Viper:
 
 Installing Linux on these systems entails writing 32 MB images to the on-board flash, and larger images to the SD or CF card.
 
-The installation images are contained in this Git repository, in the images directory. 
+Installation images are contained in this Git repository, in the images directory. 
 
 The images which are written to the on-board flash have "root" in their names, followed by their creation date:
 * viper_deb8_root_*.img.xz
 * titan_deb8_root_*.img.xz
 
-The images that are written to the external SD or CF cards have "ext" in their names:
+The images that are written to the external SD or CF cards have "ext" in their names.  In the images directory are compressed tar-balls:
+
 * viper_deb8_ext_*.tar.xz
 * titan_deb8_ext_*.tar.xz
+
+As an alternative to the tar-balls, images for SD and CF cards are available for [FTP download](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images).
 
 ## Setting up a TFTP Server
 Setting up a TFTP server entails uncompressing and moving the flash "root" images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp, and opening the tftp port (67) in your server's firewall.  
