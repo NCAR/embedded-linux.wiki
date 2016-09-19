@@ -49,6 +49,20 @@ The system logs should also give information on the CF device name. Run journalc
 
     journalctl -e 
 
+### Writing 1 GB Images to CF with bmaptool
+
+At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 1 GB CF cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
+
+* [viper_deb8_ext_20160814_2GB.bmap (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
+* [viper_deb8_ext_20160814_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
+
+Download the bmap and image and write them:
+
+    image=viper_deb8_ext_20160909_1GB
+    sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
+
+Once this is finished, you can insert the CF in the Viper, and boot it.
+
 ### Formatting the CF
 
 To format the CF, you need the device name of the entire disk without the partition number.  If the CF is mounted as **/dev/sde1**, then the device name of the entire disk is **/dev/sde**.
