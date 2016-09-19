@@ -2,7 +2,7 @@
 
 See [ARMv5 Systems at NCAR EOL](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL)
 
-The Viper is no longer manufactured, and has been replaced with the Titan.  The two systems are very similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Debian 8 on a Eurotech Titan](https://github.com/ncareol/embedded-linux/wiki/Installing-Debian-8-on-a-Eurotech-Titan).
+The Viper is no longer manufactured, and has been replaced with the Titan.  The two systems are similar and the procedure for installing Linux on a Viper is very similar to that for the Titan. See [Installing Debian 8 on a Eurotech Titan](https://github.com/ncareol/embedded-linux/wiki/Installing-Debian-8-on-a-Eurotech-Titan).
 
 **Warning**: the addresses for writing images to the flash are different between the Viper and Titan. Make sure you're entering the right addresses, otherwise you could _brick it_!
 
