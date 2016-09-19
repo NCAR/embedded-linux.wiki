@@ -59,7 +59,7 @@ It simplifies things to save the name of the device in a shell variable. For exa
 
 At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 1 GB CF cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
 
-* [viper_deb8_ext_20160814_1GB.bmap (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
+* [viper_deb8_ext_20160814_1GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
 * [viper_deb8_ext_20160814_1GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
 
 Download the bmap and image and write them:
