@@ -98,7 +98,7 @@ or
 
     sddev=/dev/sde
 
-### Writing 2GB Images to SD with bmaptool
+### Writing 2 GB Images to SD with bmaptool
 
 At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
 
