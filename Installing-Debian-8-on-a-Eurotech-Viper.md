@@ -53,7 +53,7 @@ The entire CF will be overwritten. To do this, you need the device name of the e
 
 It simplifies things to save the name of the device in a shell variable. For example:
 
-    sddev=/dev/sde
+    cfdev=/dev/sde
 
 ### Writing 1 GB Images to CF with bmaptool
 
@@ -65,7 +65,7 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 Download the bmap and image and write them:
 
     image=viper_deb8_ext_20160909_1GB
-    sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
+    sudo bmaptool copy --bmap $image.bmap $image.img.xz $cfdev
 
 Once this is finished, you can insert the CF in the Viper, and boot it.
 
