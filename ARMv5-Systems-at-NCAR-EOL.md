@@ -133,11 +133,11 @@ Power up the Viper/Titan, then interrupt the boot with a ctrl-c within a second 
 
 ## Installing Linux on a Titan
 
-See [Installing Images on a Titan](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Titan)
+See [Installing Images on a Titan](https://github.com/ncareol/embedded-linux/wiki/Installing-Debian-8-on-a-Eurotech-Titan)
 
 ## Installing Linux on a Viper
 
-See [Installing Images on Viper](https://github.com/ncareol/embedded-armel/wiki/Installing-Images-on-a-Viper)
+See [Installing Images on Viper](https://github.com/ncareol/embedded-linux/wiki/Installing-Debian-8-on-a-Eurotech-Viper)
 
 ### Final Installation Steps
 
