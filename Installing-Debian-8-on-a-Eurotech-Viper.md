@@ -77,9 +77,7 @@ If the above image does not fit on your CF card, you can manually format the car
 
 Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
 
-    ./format_ext_disk.sh  <entire-disk-device> 850
-
-where <entire-disk-device> is the device name you determined above, **/dev/sde**.
+    ./format_ext_disk.sh  $cfdev 850
 
 The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.
 
@@ -91,7 +89,7 @@ The above example provides a workable layout on a 1 Gbyte CF, allocating 850 Mby
 
 After formatting, remove and re-insert the CF card.  Your system should re-mount it.  Determine the directory name of the first partition:
 
-    mount | fgrep <entire-disk-device>
+    mount | fgrep $cfdev
 
 On RedHat linux systems it should be of the form **/run/media/user/root**.
 
