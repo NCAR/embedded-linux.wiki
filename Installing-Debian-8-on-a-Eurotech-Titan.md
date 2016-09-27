@@ -56,7 +56,7 @@ Use the "fis list" and "fconfig -l" commands to display the new FIS directory an
 Then write the Linux file system to the second partition on the flash:
 
     ip_address -l 192.168.0.64 -h 192.168.0.10
-    load -r -b %{FREEMEMLO} titan_deb8_root_20160814.img          
+    load -r -b %{FREEMEMLO} titan_deb8_root_20160927.img          
     fis write -f 0x40000 -l 0x01FA0000 -b %{FREEMEMLO}
 
 This load takes about a minute, the write step several minutes.
@@ -102,12 +102,12 @@ or
 
 At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
 
-* [titan_deb8_ext_20160814_2GB.bmap] (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
-* [titan_deb8_ext_20160814_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
+* [titan_deb8_ext_20160927_2GB.bmap] (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
+* [titan_deb8_ext_20160927_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
 
 Download the bmap and image and write them:
 
-    image=titan_deb8_ext_20160814_2GB
+    image=titan_deb8_ext_20160927_2GB
     sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
 
 Once this is finished, you can insert the SD in the Titan, and boot it.
@@ -140,4 +140,4 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160814.tar.xz /run/media/user/root
+    ../scripts/restore_ext_media.sh titan_deb8_ext_20160927.tar.xz /run/media/user/root
