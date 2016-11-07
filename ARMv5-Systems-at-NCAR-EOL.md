@@ -18,7 +18,7 @@ Images of Debian 8 Linux are available at https://github.com/ncareol/embedded-li
 * Linux kernel 3.16, EABI, PREEMPT, with patches:
     * Viper and Titan: improved PC104 interrupt performance
     * Titan V2: fix for [PC104 IRQ mapping bug](https://github.com/ncareol/embedded-linux/wiki#pc104-irq-mapping-on-titans)
-    * Titan: [PC104 interrupt watchdog](https://github.com/ncareol/embedded-linux/ARMv5-Systems-at-NCAR-EOL#pc104-interrupt-watchdog)
+    * Titan: [PC104 interrupt watchdog](#pc104-interrupt-watchdog)
     * Viper: adjusted CS3 timing in MSC1 PXA register for isp116x USB interface
     * Titan: adjusted CS1 timing in MSC0 PXA register for DM9000 ethernet on Titan v1
     * Titan: adjusted PC104 bus timing in MCIO PXA register
