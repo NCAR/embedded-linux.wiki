@@ -58,7 +58,7 @@ The basic steps in booting a Titan or Viper:
 
 Installing Linux on these systems entails writing 32 MB images to the on-board flash, and larger images to the SD or CF card.
 
-Installation images are contained in this Git repository, in the images directory. 
+Installation images are contained in this Git repository, in the [images](https://github.com/ncareol/embedded-linux/tree/master/armel/images) directory. 
 
 The images which are written to the on-board flash have "root" in their names, followed by their creation date:
 * viper_deb8_root_*.img.xz
