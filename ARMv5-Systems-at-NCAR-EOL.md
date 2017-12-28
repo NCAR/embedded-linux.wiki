@@ -159,7 +159,7 @@ ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel s
 
 
 ## Cross Development for ARMv5 Systems
-Embdebian (embdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
+Emdebian (emdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
 
 See the docker directory for example docker files for cross development.  Currently these are a bit out-of-date but should have enough information to get started.
 
