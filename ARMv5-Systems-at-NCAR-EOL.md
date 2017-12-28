@@ -2,6 +2,7 @@ These systems are used for data acquisition:
 
 * [Eurotech Viper](http://www.eurotech.com/en/products/VIPER): ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104, no longer available for purchase
 * [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, SD, PC104, I2C
+* Eurotech Vulcan: big-endian ARM system, no longer available. Since it is big-endian, it cannot run Debian armel. We run an old version of Arcom Embedded Linux on these systems.
 
 ## Manuals, Information
 See [Eurotech](http://www.eurotech.com).
