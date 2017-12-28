@@ -161,7 +161,8 @@ ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel s
 ## Cross Development for ARMv5 Systems
 Emdebian (emdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
 
-See the docker directory for example docker files for cross development.  Currently these are a bit out-of-date but should have enough information to get started.
+There are images at docker.com for doing cross-compiling for armel. 
+ See https://cloud.docker.com/swarm/maclean/repository/list
 
 ## Kernel Source
 The modified kernel source is at github: https://github.com/ncareol/linux-stable-linux. That repository is a submodule of https://github.com/ncareol/embedded-linux.  To retrieve that submodule with embedded-linux, do a recursive clone:
