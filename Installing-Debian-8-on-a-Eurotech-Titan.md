@@ -98,16 +98,28 @@ or
 
     sddev=/dev/sde
 
-### Writing 2 GB Images to SD with bmaptool
+### Writing 2 GB Images to SD
 
-At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
+At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 2 GB SD cards
 
 * [titan_deb8_ext_20160927_2GB.bmap] (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
 * [titan_deb8_ext_20160927_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
 
+The images can be written to the SD card with the unix dd command, or with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool).  If you don't have bmaptool on your system, and are not flashing numerous cards, it is probably easiest to just use dd
+
+#### Writing images with dd
+
+Download the img.xz file and uncompress it:
+    image=titan_deb8_ext_20160927_2GB
+    xv --decompress $image.img.xz
+
+Write to SD
+    sudo dd if=$image.img bs=4096 of=$sddev
+
+#### bmaptool
+
 Download the bmap and image and write them:
 
-    image=titan_deb8_ext_20160927_2GB
     sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
 
 Once this is finished, you can insert the SD in the Titan, and boot it.
