@@ -62,6 +62,21 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 * [viper_deb8_ext_20160814_1GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
 * [viper_deb8_ext_20160814_1GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
 
+If you don't have bmaptool on your system, and are not flashing numerous cards, it is probably easiest to use dd.
+
+#### Writing images with dd
+
+Download the img.xz file and decompress it:
+
+    image=viper_deb8_ext_20160909_1GB
+    xv --decompress $image.img.xz
+
+Write to SD
+
+    sudo dd if=$image.img bs=4096 of=$cfdev
+
+## Writing images with bmaptool
+
 Download the bmap and image and write them:
 
     image=viper_deb8_ext_20160909_1GB
