@@ -75,9 +75,11 @@ As an alternative to the tar-balls, images for SD and CF cards are available for
 ## Setting up a TFTP Server
 Setting up a TFTP server entails uncompressing and moving the flash "root" images to the tftp directory, typically /var/lib/tftpboot, configuring the xinetd services daemon to provide tftp, and opening the tftp port (67) in your server's firewall.  
 
-An RPM for RedHat systems, **armel-images**, is available, which automates these steps.  
+An RPM for RedHat systems, **armel-images**, is available, which automates these steps. 
 
 Currently, on a Debian server, you'll have to set things up manually. The images for the on-board flash must be uncompressed on the server, before they are uploaded to the Viper or Titan.
+
+Typically tftp is run from the internet daemon, xinetd.  The file /etc/xinetd.d/tftp is the configuration.  Check that the value of `disable` is `no`, and the `only_from` value, if it exists, allows connections from the local network. On RedHat, run `firewall-config` and set the `tftp` service to be trusted.
 
 ### Installing armel-images RPM
 
