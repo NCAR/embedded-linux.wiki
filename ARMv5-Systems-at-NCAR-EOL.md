@@ -142,11 +142,11 @@ See [Installing Images on Viper](https://github.com/ncareol/embedded-linux/wiki/
 
 ### Final Installation Steps
 
-Reboot the system after installing the images. 
+Reboot the system after installing the images. Login to the root account from the console. The initial root password is ncareol. Change the root password.
 
-The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and nameservice then you can update or install additional software packages from Debian servers on the internet.
+The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and DNS then you can update Debian and install additional software packages from Debian servers on the internet.
 
-Assuming it boots successfully, login to the root account from the console, password is ncareol. Change the root password and update Debian. The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
+The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
 
     passwd
     apt-get update
