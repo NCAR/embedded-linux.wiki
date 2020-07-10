@@ -159,5 +159,4 @@ Change to the **images** directory, write the tar-ball to the directory:
 
 ## Next installation steps
 
-After writing the on-board flash and the SD card, you can reboot the titan. The initial password for the root account is `ncareol`.  It should be changed, of course.  For further steps, see  
-[ARMv5-Systems-at-NCAR-EOL#final-installation-steps]
+After writing the on-board flash and the SD card, you can reboot the titan. The initial password for the root account is `ncareol`.  It should be changed, of course.  For further steps, see [installation steps](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL#final-installation-steps).
