@@ -156,3 +156,7 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 Change to the **images** directory, write the tar-ball to the directory:
 
     ../scripts/restore_ext_media.sh titan_deb8_ext_20160927.tar.xz /run/media/user/root
+
+### Initial password
+
+The initial password for the root account is `ncareol`.  It should be changed, of course.
