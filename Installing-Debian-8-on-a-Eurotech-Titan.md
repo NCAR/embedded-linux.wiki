@@ -109,17 +109,20 @@ The images can be written to the SD card with the unix dd command, or with [bmap
 
 #### Writing images with dd
 
-Download the img.xz file and uncompress it:
+Download the img.xz file and decompress it:
+
     image=titan_deb8_ext_20160927_2GB
     xv --decompress $image.img.xz
 
 Write to SD
+
     sudo dd if=$image.img bs=4096 of=$sddev
 
 #### bmaptool
 
 Download the bmap and image and write them:
 
+    image=titan_deb8_ext_20160927_2GB
     sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
 
 Once this is finished, you can insert the SD in the Titan, and boot it.
