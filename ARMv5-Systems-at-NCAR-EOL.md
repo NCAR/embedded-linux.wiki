@@ -153,7 +153,17 @@ The update and upgrade steps will take a long time, over 30 minutes total, so be
     apt-get upgrade
 
 ## EOL Debian Repository
-ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel systems, including the latest versions of the linux-image, and pxaregs packages for Titan and Viper.  To access this repository, create a file called, for example, **/etc/apt/sources.list.d/eol.list**, containing:
+ftp://ftp.eol.ucar.edu/pub/archive/software/debian contains packages for armel systems, including the latest versions of the linux-image, and pxaregs packages for Titan and Viper.  
+
+### eol-repo package
+
+Installation of the `eol-rep` package will add the EOL Debian repository to the list of repositories that are searched when installing packages.  To install it:
+
+    cd /tmp    
+    curl ftp://ftp.eol.ucar.edu/pub/archive/software/debian/eol-repo.deb -o eol-repo.deb
+    sudo dpkg -i eol-repo.deb
+
+It creates a file, **/etc/apt/sources.list.d/eol.list**, with the following contents:
 
     deb ftp://ftp.eol.ucar.edu/pub/archive/software/debian/ jessie main
     deb-src ftp://ftp.eol.ucar.edu/pub/archive/software/debian/ jessie main
