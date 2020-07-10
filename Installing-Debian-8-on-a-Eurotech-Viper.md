@@ -111,3 +111,6 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 Change to the **images** directory, write the tar-ball to the directory:
 
     ../scripts/restore_ext_media.sh viper_deb8_ext_20160909.tar.xz <directory>
+
+## Next installation steps
+After writing the on-board flash and the CF card, you can reboot the viper. The initial password for the root account is `ncareol`.  It should be changed, of course.  For further steps, see [installation steps](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL#final-installation-steps).
