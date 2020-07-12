@@ -105,7 +105,7 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 * [titan_deb8_ext_20160927_2GB.bmap] (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
 * [titan_deb8_ext_20160927_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
 
-The images can be written to the SD card with the unix dd command, or with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool).  But it seems that bmaptool is not available anymore. If you don't have bmaptool on your system just use dd.
+The images can be written to the SD card with the unix dd command, or with [bmaptool](https://github.com/tizenorg/tools.bmap-tools).  bmaptool speeds up the writing to SD, but if you're just writing one or two cards, it may be easiest to just use dd.
 
 #### Writing images with dd
 
