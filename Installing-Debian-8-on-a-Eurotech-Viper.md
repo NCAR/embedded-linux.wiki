@@ -57,12 +57,12 @@ It simplifies things to save the name of the device in a shell variable. For exa
 
 ### Writing 1 GB Images to CF with bmaptool
 
-At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be easily written to 1 GB CF cards with [bmaptool](https://source.tizen.org/documentation/reference/bmaptool):
+At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/) are prepared images that can be written to 1 GB CF cards.  
 
 * [viper_deb8_ext_20160814_1GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
 * [viper_deb8_ext_20160814_1GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
 
-If you don't have bmaptool on your system, and are not flashing numerous cards, it is probably easiest to use dd.
+Previously bmaptool was a fast way to write images, https://source.tizen.org/documentation/reference/bmaptool. However it doesn't seem to be available anymore, so just use dd.
 
 #### Writing images with dd
 
