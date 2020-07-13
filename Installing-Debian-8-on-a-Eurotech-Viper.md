@@ -62,7 +62,7 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 * [viper_deb8_ext_20160814_1GB.bmap](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.bmap)
 * [viper_deb8_ext_20160814_1GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/viper_deb8_ext_20160909_1GB.img.xz)
 
-The images can be written to the CF card with the unix dd command, or with [bmaptool](https://github.com/tizenorg/tools.bmap-tools).  bmaptool speeds up the writing, but if you're just writing one or two cards, it may be easiest to just use dd.
+The images can be written to the CF card with the unix dd command, or with [bmaptool](https://github.com/tizenorg/tools.bmap-tools).  bmaptool is faster than dd, but dd works fine if bmaptool is not available.
 
 ## Writing images with bmaptool
 Install bmaptool if needed:
