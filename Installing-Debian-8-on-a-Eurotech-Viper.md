@@ -64,6 +64,18 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 
 The images can be written to the CF card with the unix dd command, or with [bmaptool](https://github.com/tizenorg/tools.bmap-tools).  bmaptool speeds up the writing, but if you're just writing one or two cards, it may be easiest to just use dd.
 
+## Writing images with bmaptool
+Install bmaptool if needed:
+
+    cd my_git_place
+    git clone https://github.com/tizenorg/tools.bmap-tools.git 
+    PATH=$PWD/bmap-tools:$PATH
+
+Download the bmap and image and write them:
+
+    image=viper_deb8_ext_20160909_1GB
+    sudo bmaptool copy --bmap $image.bmap $image.img.xz $cfdev
+
 #### Writing images with dd
 
 Download the img.xz file and decompress it:
@@ -74,13 +86,6 @@ Download the img.xz file and decompress it:
 Write to SD
 
     sudo dd if=$image.img bs=4096 of=$cfdev
-
-## Writing images with bmaptool
-
-Download the bmap and image and write them:
-
-    image=viper_deb8_ext_20160909_1GB
-    sudo bmaptool copy --bmap $image.bmap $image.img.xz $cfdev
 
 Once this is finished, you can insert the CF in the Viper, and boot it.
 
