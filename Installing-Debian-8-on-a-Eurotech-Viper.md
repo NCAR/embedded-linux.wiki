@@ -115,6 +115,7 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **armel/images** directory of **embedded-linux** and write the tar-ball to the directory:
 
+    cd ../armel/images
     ../../scripts/restore_ext_media.sh viper_deb8_ext_20160909.tar.xz <directory>
 
 ## Next installation steps
