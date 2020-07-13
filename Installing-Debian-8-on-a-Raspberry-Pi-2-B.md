@@ -14,7 +14,7 @@ As of June 23, 2016 the latest image was 2016-05-27-raspbian-jessie-lite.zip.
 bmap-tools provide a quick way to download images. They are available from git:
 
     cd my_git_place
-    git clone git://git.infradead.org/users/dedekind/bmap-tools.git
+    git clone https://github.com/tizenorg/tools.bmap-tools.git 
     PATH=$PWD/bmap-tools:$PATH
 
 ## Installing Image to SD card on Linux system.
