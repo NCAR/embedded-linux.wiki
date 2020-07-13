@@ -113,7 +113,7 @@ After formatting, remove and re-insert the CF card.  Your system should re-mount
 
 On RedHat linux systems it should be of the form **/run/media/user/root**.
 
-Change to the **armel/images** directory, write the tar-ball to the directory:
+Change to the **armel/images** directory of **embedded-linux** and write the tar-ball to the directory:
 
     ../../scripts/restore_ext_media.sh viper_deb8_ext_20160909.tar.xz <directory>
 
