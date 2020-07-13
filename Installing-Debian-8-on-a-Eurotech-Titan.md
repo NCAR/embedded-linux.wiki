@@ -135,7 +135,7 @@ If the above image does not fit on your SD card, you can manually format the car
 
 This procedure will, of course, remove all existing data on the SD card.
 
-Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
+Change to the **scripts** directory in the embedded-linux directory you cloned from git.  Do:
 
     ./format_ext_disk.sh  $sddev 1000
 
@@ -147,15 +147,15 @@ The above example provides a workable layout on a 2 Gbyte SD card, allocating 1 
 
 #### Writing Tar Image to SD
 
-After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the directory name of the first partition:
+After formatting, remove and re-insert the SD card.  Your system should re-mount it.  Determine the mount point of the first partition:
 
     mount | grep $sddev
 
 On RedHat linux systems it should be of the form **/run/media/user/root**.
 
-Change to the **images** directory, write the tar-ball to the directory:
+Change to the **armel/images** directory of **embedded-linux**, and write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh titan_deb8_ext_20160927.tar.xz /run/media/user/root
+    ../../scripts/restore_ext_media.sh titan_deb8_ext_20160927.tar.xz /run/media/user/root
 
 ## Next installation steps
 After writing the on-board flash and the SD card, you can reboot the titan. The initial password for the root account is `ncareol`.  It should be changed, of course.  For further steps, see [installation steps](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL#final-installation-steps).
