@@ -105,7 +105,20 @@ At [ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/](ftp://ftp.eol.uca
 * [titan_deb8_ext_20160927_2GB.bmap] (ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.bmap)
 * [titan_deb8_ext_20160927_2GB.img.xz](ftp://ftp.eol.ucar.edu/pub/archive/software/armel/images/titan_deb8_ext_20160814_2GB.img.xz)
 
-The images can be written to the SD card with the unix dd command, or with bmaptool, a python app available at https://github.com/tizenorg/tools.bmap-tools.  bmaptool speeds up writing to the SD, but if it isn't installed, and you're only writing one or two cards, it may be easiest to use dd.
+The images can be written to the SD card with the unix dd command, or with bmaptool, a python app available at https://github.com/tizenorg/tools.bmap-tools.  bmaptool is faster than dd, but dd works fine if bmaptool is not available.
+
+#### Writing images with bmaptool
+
+Install bmaptool if needed:
+
+    cd my_git_place
+    git clone https://github.com/tizenorg/tools.bmap-tools.git 
+    PATH=$PWD/bmap-tools:$PATH
+
+Download the bmap and image and write them:
+
+    image=titan_deb8_ext_20160927_2GB
+    sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
 
 #### Writing images with dd
 
@@ -117,13 +130,6 @@ Download the img.xz file and decompress it:
 Write to SD
 
     sudo dd if=$image.img bs=4096 of=$sddev
-
-#### bmaptool
-
-Download the bmap and image and write them:
-
-    image=titan_deb8_ext_20160927_2GB
-    sudo bmaptool copy --bmap $image.bmap $image.img.xz $sddev
 
 Once this is finished, you can insert the SD in the Titan, and boot it.
 
@@ -137,6 +143,7 @@ This procedure will, of course, remove all existing data on the SD card.
 
 If you haven't already, clone the **embedded-linux** git repository:
 
+    cd my_git_place
     git clone https://github.com/ncareol/embedded-linux
 
 Change to the **scripts** directory and format the SD:
