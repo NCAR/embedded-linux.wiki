@@ -160,6 +160,7 @@ On RedHat linux systems it should be of the form **/run/media/user/root**.
 
 Change to the **armel/images** directory of **embedded-linux**, and write the tar-ball to the directory:
 
+    cd ../armel/images
     ../../scripts/restore_ext_media.sh titan_deb8_ext_20160927.tar.xz /run/media/user/root
 
 ## Next installation steps
