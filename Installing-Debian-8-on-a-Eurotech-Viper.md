@@ -35,7 +35,7 @@ Next, the remaining portions of Linux must be written to the CF.
 
 I recommend using at least a 1 Gbyte CF.
 
-On the system where you previously cloned the embedded-armel git repository, insert the CF card. Your system will probably auto-mount it for you. First you need to know the device name of the CF.
+On the system where you previously cloned the embedded-linux git repository, insert the CF card. Your system will probably auto-mount it for you. First you need to know the device name of the CF.
 
 ### Device Name
 
@@ -90,7 +90,7 @@ If the above image does not fit on your CF card, you can manually format the car
 
 #### Formatting the CF
 
-Change to the **scripts** directory in the embedded-armel directory you cloned from git.  Do:
+Change to the **scripts** directory in the **embedded-linux** directory you cloned from git.  Do:
 
     ./format_ext_disk.sh  $cfdev 850
 
@@ -108,9 +108,9 @@ After formatting, remove and re-insert the CF card.  Your system should re-mount
 
 On RedHat linux systems it should be of the form **/run/media/user/root**.
 
-Change to the **images** directory, write the tar-ball to the directory:
+Change to the **armel/images** directory, write the tar-ball to the directory:
 
-    ../scripts/restore_ext_media.sh viper_deb8_ext_20160909.tar.xz <directory>
+    ../../scripts/restore_ext_media.sh viper_deb8_ext_20160909.tar.xz <directory>
 
 ## Next installation steps
 After writing the on-board flash and the CF card, you can reboot the viper. The initial password for the root account is `ncareol`.  It should be changed, of course.  For further steps, see [installation steps](https://github.com/ncareol/embedded-linux/wiki/ARMv5-Systems-at-NCAR-EOL#final-installation-steps).
