@@ -90,8 +90,13 @@ If the above image does not fit on your CF card, you can manually format the car
 
 #### Formatting the CF
 
-Change to the **scripts** directory in the **embedded-linux** directory you cloned from git.  Do:
+If you haven't already, clone the **embedded-linux** git repository:
 
+    git clone https://github.com/ncareol/embedded-linux
+
+Change to the **scripts** directory and format the CF:
+
+    cd embedded-linux/scripts
     ./format_ext_disk.sh  $cfdev 850
 
 The second argument is the desired size of the first partition, in MBytes.  Any remaining space on the CF will be formatted as a second partition, which can be mounted as **/home**.
