@@ -148,7 +148,7 @@ Reboot the system after installing the images. Login to the root account from th
 
 The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and DNS then you can update Debian and install additional software packages from Debian servers on the internet.
 
-The update and upgrade steps will take a long time, over 30 minutes total, so be patient.
+The update and upgrade steps will take a long time, about an hour, so be patient.
 
     passwd
     apt-get update
