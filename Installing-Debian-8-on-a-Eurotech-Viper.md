@@ -68,7 +68,7 @@ The images can be written to the CF card with the unix dd command, or with [bmap
 Install bmaptool if needed:
 
     cd my_git_place
-    git clone https://github.com/tizenorg/tools.bmap-tools.git 
+    git clone https://github.com/intel/bmap-tools.git
     PATH=$PWD/bmap-tools:$PATH
 
 Download the bmap and image and write them:
