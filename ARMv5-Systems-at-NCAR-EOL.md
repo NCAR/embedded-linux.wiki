@@ -146,11 +146,16 @@ See [Installing Images on Viper](https://github.com/ncareol/embedded-linux/wiki/
 
 Reboot the system after installing the images. Login to the root account from the console. The initial root password is ncareol. Change the root password.
 
+    passwd
+
+Choose a timezone if you don't want UTC
+
+    cp /usr/share/zoneinfo/US/Mountain /etc/localtime
+
 The Viper or Titan is initially configured as a DHCP client. If a router on your subnet provides DHCP, routing and DNS then you can update Debian and install additional software packages from Debian servers on the internet.
 
-The update and upgrade steps will take a long time, about an hour, so be patient.
+Update packages. These steps will take a long time, about an hour, so be patient.
 
-    passwd
     apt-get update
     apt-get upgrade
 
