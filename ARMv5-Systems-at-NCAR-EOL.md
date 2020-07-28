@@ -187,7 +187,7 @@ The modified kernel source is at github: https://github.com/ncareol/linux-stable
  
     git clone --recursive https://github.com/ncareol/embedded-linux
 
-The kernel directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel submodule.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
+The `armel/kernel` directory contains the Titan and Viper kernel configs, build scripts, and the linux-stable-armel submodule.  The Titan and Viper kernels in the images are built from branch **branch-v3.16-eol1**.
 
 ## PC104 Idiosyncracies
 
@@ -207,7 +207,7 @@ Starting with the kernel package **linux-image-3.16.0-titan2_1.0-70.24_armel.deb
 
 On rare occasions we have seen PC104 interrupts cease from a serial card on a Titan. The system is up, the IRQ line is high, but the interrupt service routine is no longer being called. Shorting the IRQ line to ground for an instant (which is not generally advised) seems to get the CPLD's attention and results in interrupts resuming without rebooting.
 
-To work around this problem, a kernel timer function now runs on Titans every second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called. This should not cause problems for drivers and cards that can operate in a shared interrupt mode, where the driver can detect if the card actually needs service.
+To work around this problem, a kernel timer function now runs on Titans every 0.1 second as a watchdog. If any PC104 interrupts are enabled, but no ISR has been called in the last second, then the ISRs for all enabled interrupts are called. This should not cause problems for drivers and cards that can operate in a shared interrupt mode, where the driver can detect if the card actually needs service.
 
 ## System Recovery
 
