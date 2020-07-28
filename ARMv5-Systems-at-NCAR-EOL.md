@@ -183,7 +183,7 @@ There are images at docker.com for doing cross-compiling for armel.
  See https://cloud.docker.com/swarm/maclean/repository/list
 
 ## Kernel Source
-The modified kernel source is at github: https://github.com/ncareol/linux-stable-linux. That repository is a submodule of https://github.com/ncareol/embedded-linux.  To retrieve that submodule with embedded-linux, do a recursive clone:
+The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-linux.  To retrieve that submodule with embedded-linux, do a recursive clone:
  
     git clone --recursive https://github.com/ncareol/embedded-linux
 
