@@ -1,8 +1,8 @@
-These ARMv5 systems are used for data acquisition. They are no longer available from Eurotech.
+These ARMv5 systems are used for data acquisition. They are no longer available from [Eurotech](http://www.eurotech.com).
 
-* [Eurotech Viper](http://www.eurotech.com/en/products/VIPER): ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104
-* [Eurotech Titan](http://www.eurotech.com/en/products/TITAN): ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, SD, PC104, I2C
-* [Eurotech Vulcan](http://www.eurotech.com/en/products/VULCAN): ARMv5TE XScale IPX425, 533 MHz, 64 MB RAM, 32 MB bootable flash, CF, PC104, big-endian. Since it is running big-endian, it cannot run Debian armel. We run an old version of Arcom Embedded Linux on these systems.
+* Viper: ARMv5TE XScale PXA255, 400 MHz, 64 MB RAM, 32 MB of bootable flash, PCMCIA CompactFlash, PC104
+* Titan: ARMv5TE XScale PXA270, 520 MHz, 64 MB RAM, 32 MB of bootable flash, SD, PC104, I2C
+* Vulcan: ARMv5TE XScale IPX425, 533 MHz, 64 MB RAM, 32 MB bootable flash, CF, PC104, big-endian. Since it is running big-endian, it cannot run Debian armel. We run an old version of Arcom Embedded Linux on these systems.
 
 ## Manuals, Information
 See [Eurotech](http://www.eurotech.com).
