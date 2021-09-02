@@ -179,7 +179,9 @@ It creates a file, **/etc/apt/sources.list.d/eol.list**, with the following cont
 ## Cross Development for ARMv5 Systems
 Emdebian (emdebian.org) provides tool chains for cross-compiling C and C++ programs on a Debian build system.
 
-There are images at docker.com for doing cross-compiling for armel. See https://hub.docker.com/repository/docker/ncar/nidas-build-debian-armel.  A script, run_podman.sh, for starting the armel container with podman is in the NIDAS tree at https://github.com/ncareol/nidas, in the scripts directory.
+There are images at docker.com for doing cross-compiling for armel. See https://hub.docker.com/repository/docker/ncar/nidas-build-debian-armel.
+
+A script, **run_podman.sh**, for starting the armel container with podman is in the NIDAS tree at https://github.com/ncareol/nidas, in the **scripts** directory.
 
 ## Kernel Source
 The modified kernel source is at github: https://github.com/ncareol/linux-stable-armel. That repository is a submodule of https://github.com/ncareol/embedded-linux.  To retrieve that submodule with embedded-linux, do a recursive clone:
